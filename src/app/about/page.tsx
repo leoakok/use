@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 
-export const revalidate = 300; // Revalidate every hour
+export const revalidate = 86400; // Revalidate every 24 hours
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = "About Us | Design Agency";

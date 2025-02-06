@@ -3,7 +3,7 @@ import PortfolioList, { PortfolioSkeleton } from "./PortfolioList";
 import { Suspense } from "react";
 import { Metadata } from "next";
 
-export const revalidate = 300; // Revalidate every hour
+export const revalidate = 86400; // Revalidate every 24 hours
 
 export async function generateMetadata(): Promise<Metadata> {
   const projects = await getProjectsFromAirtable();

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import { Metadata } from "next";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 type Props = {
   params: Promise<{
