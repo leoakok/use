@@ -17,12 +17,12 @@ function CompanySkeleton() {
       {[...Array(6)].map((_, i) => (
         <div key={i} className="flex h-12">
           <div className="w-12 h-full relative flex-shrink-0">
-            <div className="absolute inset-0 bg-gray-100 dark:bg-gray-800 rounded-lg animate-pulse" />
+            <div className="absolute inset-0 bg-dark-100 dark:bg-dark-800 rounded-lg animate-pulse" />
           </div>
-          <div className="ml-6 border-b border-gray-200 dark:border-gray-800 w-full flex items-center justify-between">
-            <div className="h-4 w-32 bg-gray-100 dark:bg-gray-800 rounded animate-pulse" />
+          <div className="ml-6 border-b border-dark-200 dark:border-dark-800 w-full flex items-center justify-between">
+            <div className="h-4 w-32 bg-dark-100 dark:bg-dark-800 rounded animate-pulse" />
             <div className="flex items-center">
-              <div className="h-4 w-20 bg-gray-100 dark:bg-gray-800 rounded animate-pulse" />
+              <div className="h-4 w-20 bg-dark-100 dark:bg-dark-800 rounded animate-pulse" />
             </div>
           </div>
         </div>
@@ -61,12 +61,10 @@ export default async function Home() {
                 href={badge.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                className="flex items-center gap-2 px-3 py-1 text-sm text-dark-600 dark:text-gray-400 bg-dark-50 dark:bg-dark-100 rounded-lg hover:bg-gray-200 dark:hover:bg-dark-300 transition-colors"
               >
-                <badge.image width={20} height={20} className="w-5 h-5" />
-                <span className="text-sm text-gray-600 dark:text-gray-400">
-                  {badge.name}
-                </span>
+                <badge.image className="w-4 h-4" />
+                <span>{badge.name}</span>
               </Link>
             ))}
           </div>
@@ -77,42 +75,47 @@ export default async function Home() {
               href="https://clutch.co/profile/agency"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white flex items-center gap-2"
+              className="text-sm text-dark-600 dark:text-gray-400 hover:text-dark-900 dark:hover:text-white flex items-center gap-2"
             >
               <span>View on Clutch</span>
               <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
-            <span className="text-gray-300 dark:text-gray-700">•</span>
+            <span className="text-dark-300 dark:text-gray-700">•</span>
             <Link
               prefetch={true}
               href="https://www.behance.net/agency"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white flex items-center gap-2"
+              className="text-sm text-dark-600 dark:text-gray-400 hover:text-dark-900 dark:hover:text-white flex items-center gap-2"
             >
               <span>View on Behance</span>
               <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
-            <span className="text-gray-300 dark:text-gray-700">•</span>
+            <span className="text-dark-300 dark:text-gray-700">•</span>
             <Link
               prefetch={true}
               href="https://dribbble.com/agency"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white flex items-center gap-2"
+              className="text-sm text-dark-600 dark:text-gray-400 hover:text-dark-900 dark:hover:text-white flex items-center gap-2"
             >
               <span>View on Dribbble</span>
               <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
-        <div className="grid md:grid-cols-[2fr,3fr] gap-16 items-start">
-          <div className="space-y-8">
-            <h1 className="text-3xl font-medium">Design that serves purpose</h1>
-            <p className="text-gray-600 dark:text-gray-400">
+        {/*         <div className="grid md:grid-cols-[2fr,3fr] gap-16 items-start">
+         */}{" "}
+        <div className="space-y-8">
+          <h1 className="text-4xl font-medium max-w-2xl">
+            We assist brands to use technology efficiently.
+          </h1>
+          {/*             <h1 className="text-3xl font-medium">Design that serves purpose</h1>
+            <p className="text-dark-600 dark:text-gray-400">
               We create digital experiences that embody Dieter Rams' principles:
               clear, honest, and focused on what matters.
-            </p>
+            </p> */}
+          <div className="flex flex-wrap gap-4">
             <Link
               prefetch={true}
               href="/contact"
@@ -121,52 +124,63 @@ export default async function Home() {
               <span className="mr-2">Start a Project</span>
               <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
+            <span className="text-dark-300 dark:text-gray-700">•</span>
+            <Link
+              prefetch={true}
+              href="/contact"
+              className="group flex items-center text-base"
+            >
+              <span className="mr-2">Schedule a Call</span>
+              <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </Link>
           </div>
-          <div className="aspect-[4/3] rounded-lg overflow-hidden bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-8">
+        </div>
+        {/* <div className="aspect-[4/3] rounded-lg overflow-hidden bg-dark-50 dark:bg-dark-100 border border-dark-200 dark:border-dark-800 p-8">
             <div className="h-full flex flex-col">
               <div className="flex-1 grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <div className="text-xs text-gray-500 dark:text-gray-400">
+                  <div className="text-xs text-dark-500 dark:text-gray-400">
                     Projects Completed
                   </div>
                   <div className="text-3xl font-medium">150+</div>
                 </div>
                 <div className="space-y-2">
-                  <div className="text-xs text-gray-500 dark:text-gray-400">
+                  <div className="text-xs text-dark-500 dark:text-gray-400">
                     Years of Experience
                   </div>
                   <div className="text-3xl font-medium">10+</div>
                 </div>
                 <div className="space-y-2">
-                  <div className="text-xs text-gray-500 dark:text-gray-400">
+                  <div className="text-xs text-dark-500 dark:text-gray-400">
                     Client Satisfaction
                   </div>
                   <div className="text-3xl font-medium">98%</div>
                 </div>
                 <div className="space-y-2">
-                  <div className="text-xs text-gray-500 dark:text-gray-400">
+                  <div className="text-xs text-dark-500 dark:text-gray-400">
                     Team Members
                   </div>
                   <div className="text-3xl font-medium">25+</div>
                 </div>
               </div>
-              <div className="mt-8 pt-8 border-t border-gray-200 dark:border-gray-800">
-                <blockquote className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+              <div className="mt-8 pt-8 border-t border-dark-200 dark:border-dark-800">
+                <blockquote className="text-dark-600 dark:text-gray-400 text-sm leading-relaxed">
                   "Good design is as little design as possible. Less, but better
                   – because it concentrates on the essential aspects, and the
                   products are not burdened with non-essentials."
-                  <footer className="mt-2 text-xs text-gray-500">
+                  <footer className="mt-2 text-xs text-dark-500">
                     — Dieter Rams
                   </footer>
                 </blockquote>
               </div>
             </div>
-          </div>
-        </div>
+          </div> */}
+        {/*         </div>
+         */}{" "}
       </header>
 
       {/* Companies Section */}
-      <section className="py-32 border-t border-gray-200 dark:border-gray-800">
+      <section className="py-32 border-t border-dark-200 dark:border-dark-800">
         <h2 className="text-3xl font-medium mb-16">
           Companies We've Worked With
         </h2>
@@ -176,14 +190,14 @@ export default async function Home() {
       </section>
 
       {/* Selected Works */}
-      {projects && (
-        <section className="py-32 border-t border-gray-200 dark:border-gray-800">
+      {projects.length > 0 && (
+        <section className="py-32 border-t border-dark-200 dark:border-dark-800">
           <div className="flex justify-between items-baseline mb-16">
             <h2 className="text-3xl font-medium">Selected Works</h2>
             <Link
               prefetch={true}
               href="/portfolio"
-              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white inline-flex items-center gap-2 group"
+              className="text-dark-600 dark:text-gray-400 hover:text-dark-900 dark:hover:text-white inline-flex items-center gap-2 group"
             >
               <span>View All</span>
               <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -198,7 +212,7 @@ export default async function Home() {
                 className="group block py-12 first:pt-0 last:pb-0"
               >
                 <article className="flex flex-col md:flex-row gap-6 items-start relative">
-                  <div className="max-w-60 aspect-video rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-900 flex-shrink-0">
+                  <div className="max-w-60 aspect-video rounded-lg overflow-hidden bg-dark-100 dark:bg-dark-100 flex-shrink-0">
                     <Image
                       src={project.coverImage?.url}
                       alt={project.title}
@@ -213,18 +227,18 @@ export default async function Home() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-baseline gap-4 mb-2">
                       <h2 className="text-lg font-medium">{project.title}</h2>
-                      <span className="text-sm text-gray-500 dark:text-gray-400">
+                      <span className="text-sm text-dark-500 dark:text-gray-400">
                         {project.category}
                       </span>
                     </div>
-                    <p className="text-gray-600 dark:text-gray-400 line-clamp-2 mb-2">
+                    <p className="text-dark-600 dark:text-gray-400 line-clamp-2 mb-2">
                       {project.description}
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {project.services.map((service) => (
                         <span
                           key={service}
-                          className="text-xs text-gray-500 dark:text-gray-400"
+                          className="text-xs text-dark-500 dark:text-gray-400"
                         >
                           {service}
                         </span>
@@ -232,7 +246,7 @@ export default async function Home() {
                     </div>
                   </div>
                   <div className="absolute right-0 bottom-0 md:static md:flex md:items-center">
-                    <div className="flex items-center text-sm text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white transition-colors whitespace-nowrap">
+                    <div className="flex items-center text-sm text-dark-500 dark:text-gray-400 group-hover:text-dark-900 dark:group-hover:text-white transition-colors whitespace-nowrap">
                       <span className="mr-2">View Project</span>
                       <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                     </div>
@@ -245,8 +259,8 @@ export default async function Home() {
       )}
 
       {/* Client Testimonials */}
-      {testimonials && (
-        <section className="py-32 border-t border-gray-200 dark:border-gray-800">
+      {testimonials.length > 0 && (
+        <section className="py-32 border-t border-dark-200 dark:border-dark-800">
           <div className="flex justify-between items-baseline mb-16">
             <h2 className="text-3xl font-medium">Client Stories</h2>
           </div>
@@ -278,18 +292,18 @@ export default async function Home() {
                       <h3 className="text-lg font-medium mb-1">
                         {testimonial.author}
                       </h3>
-                      <p className="text-sm text-gray-500 dark:text-gray-400">
+                      <p className="text-sm text-dark-500 dark:text-gray-400">
                         {testimonial.role} at {testimonial.company}
                       </p>
                     </div>
                   </div>
                   <div>
                     <blockquote>
-                      <p className="text-lg text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
+                      <p className="text-lg text-dark-600 dark:text-gray-400 mb-6 leading-relaxed">
                         "{testimonial.quote}"
                       </p>
                     </blockquote>
-                    <div className="flex items-center text-sm text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white transition-colors">
+                    <div className="flex items-center text-sm text-dark-500 dark:text-gray-400 group-hover:text-dark-900 dark:group-hover:text-white transition-colors">
                       <span>View Project</span>
                       <ArrowRightIcon className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
                     </div>
@@ -302,14 +316,14 @@ export default async function Home() {
       )}
 
       {/* Latest Posts */}
-      {posts && (
-        <section className="py-32 border-t border-gray-200 dark:border-gray-800">
+      {posts.length > 0 && (
+        <section className="py-32 border-t border-dark-200 dark:border-dark-800">
           <div className="flex justify-between items-baseline mb-16">
             <h2 className="text-3xl font-medium">Latest Posts</h2>
             <Link
               prefetch={true}
               href="/blog"
-              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white inline-flex items-center gap-2 group"
+              className="text-dark-600 dark:text-gray-400 hover:text-dark-900 dark:hover:text-white inline-flex items-center gap-2 group"
             >
               <span>View All</span>
               <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -324,7 +338,7 @@ export default async function Home() {
                 className="group block py-12 first:pt-0 last:pb-0"
               >
                 <article className="flex flex-col md:flex-row gap-6 items-start relative">
-                  <div className="max-w-60 aspect-video rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-900 flex-shrink-0">
+                  <div className="max-w-60 aspect-video rounded-lg overflow-hidden bg-dark-100 dark:bg-dark-100 flex-shrink-0">
                     <Image
                       src={post.coverImage?.url}
                       alt={post.title}
@@ -338,7 +352,7 @@ export default async function Home() {
                     />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-baseline gap-4 mb-2 text-sm text-gray-500 dark:text-gray-400">
+                    <div className="flex items-baseline gap-4 mb-2 text-sm text-dark-500 dark:text-gray-400">
                       <span>{post.category}</span>
                       <span>•</span>
                       <span>{post.readTime}</span>
@@ -346,12 +360,12 @@ export default async function Home() {
                       <span>{post.date}</span>
                     </div>
                     <h2 className="text-lg font-medium mb-2">{post.title}</h2>
-                    <p className="text-gray-600 dark:text-gray-400 line-clamp-2">
+                    <p className="text-dark-600 dark:text-gray-400 line-clamp-2">
                       {post.description}
                     </p>
                   </div>
                   <div className="absolute right-0 bottom-0 md:static md:flex md:items-center">
-                    <div className="flex items-center text-sm text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white transition-colors whitespace-nowrap">
+                    <div className="flex items-center text-sm text-dark-500 dark:text-gray-400 group-hover:text-dark-900 dark:group-hover:text-white transition-colors whitespace-nowrap">
                       <span className="mr-2">Read Post</span>
                       <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                     </div>

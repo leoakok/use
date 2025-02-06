@@ -63,7 +63,7 @@ export default async function Portfolio() {
     <>
       <header className="mb-24">
         <h1 className="text-3xl font-medium mb-6">Design Portfolio</h1>
-        <p className="text-gray-600 dark:text-gray-400 max-w-lg">
+        <p className="text-dark-600 dark:text-gray-400 max-w-lg">
           Showcasing our expertise in {categories.join(", ")}. 
           See how we apply minimalist design principles to create impactful digital experiences.
         </p>

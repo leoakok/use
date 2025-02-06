@@ -75,7 +75,7 @@ export default async function Blog() {
     <>
       <header className="mb-24">
         <h1 className="text-3xl font-medium mb-6">Design Journal</h1>
-        <p className="text-gray-600 dark:text-gray-400 max-w-lg">
+        <p className="text-dark-600 dark:text-gray-400 max-w-lg">
           Exploring {categories.join(", ")} through the lens of minimalism and functionality. 
           Discover our insights on design, technology, and user experience.
         </p>

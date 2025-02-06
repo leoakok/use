@@ -103,7 +103,7 @@ export default function About() {
         <h1 className="text-3xl font-medium mb-6">About Us</h1>
         <div className="grid md:grid-cols-[2fr,3fr] gap-16">
           <div>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-dark-600 dark:text-gray-400">
               We are a design agency guided by Dieter Rams' principles of good design. 
               Our mission is to create digital experiences that are innovative, useful, 
               and environmentally friendly.
@@ -117,7 +117,7 @@ export default function About() {
               <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
-          <div className="aspect-[4/3] rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-900">
+          <div className="aspect-[4/3] rounded-lg overflow-hidden bg-dark-100 dark:bg-dark-100">
             <Image
               src="/images/about-hero.jpg"
               alt="Our workspace"
@@ -131,11 +131,11 @@ export default function About() {
       </header>
 
       {/* Mission Section */}
-      <section className="py-32 border-t border-gray-200 dark:border-gray-800">
+      <section className="py-32 border-t border-dark-200 dark:border-dark-800">
         <div className="grid md:grid-cols-2 gap-16">
           <div>
             <h2 className="text-2xl font-medium mb-6">Our Mission</h2>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-dark-600 dark:text-gray-400">
               To create digital experiences that embody the principles of good design: 
               clarity, honesty, and sustainability. We believe that less is more, 
               and that the best design solutions are those that solve problems 
@@ -144,7 +144,7 @@ export default function About() {
           </div>
           <div>
             <h2 className="text-2xl font-medium mb-6">Our Vision</h2>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-dark-600 dark:text-gray-400">
               A digital world where every interface is intuitive, every interaction 
               is meaningful, and every design decision serves a purpose. We envision 
               technology that enhances human life without complicating it.
@@ -154,16 +154,16 @@ export default function About() {
       </section>
 
       {/* Principles Section */}
-      <section className="py-32 border-t border-gray-200 dark:border-gray-800">
+      <section className="py-32 border-t border-dark-200 dark:border-dark-800">
         <h2 className="text-2xl font-medium mb-16">Our Design Principles</h2>
         <div className="grid md:grid-cols-2 gap-16">
           {principles.map((principle) => (
             <div key={principle.number} className="space-y-4">
-              <div className="text-sm text-gray-500 dark:text-gray-400">
+              <div className="text-sm text-dark-500 dark:text-gray-400">
                 {principle.number}
               </div>
               <h3 className="text-lg font-medium">{principle.title}</h3>
-              <p className="text-gray-600 dark:text-gray-400">
+              <p className="text-dark-600 dark:text-gray-400">
                 {principle.description}
               </p>
             </div>
@@ -172,24 +172,24 @@ export default function About() {
       </section>
 
       {/* Values Section */}
-      <section className="py-32 border-t border-gray-200 dark:border-gray-800">
+      <section className="py-32 border-t border-dark-200 dark:border-dark-800">
         <h2 className="text-2xl font-medium mb-16">Our Values</h2>
         <div className="grid md:grid-cols-3 gap-16">
           <div>
             <h3 className="text-lg font-medium mb-4">Simplicity</h3>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-dark-600 dark:text-gray-400">
               We believe in the power of reduction. Every element must serve a purpose.
             </p>
           </div>
           <div>
             <h3 className="text-lg font-medium mb-4">Sustainability</h3>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-dark-600 dark:text-gray-400">
               Our designs consider their environmental impact and long-term viability.
             </p>
           </div>
           <div>
             <h3 className="text-lg font-medium mb-4">Innovation</h3>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-dark-600 dark:text-gray-400">
               We push boundaries while staying true to fundamental design principles.
             </p>
           </div>

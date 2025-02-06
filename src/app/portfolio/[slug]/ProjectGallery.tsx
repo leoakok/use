@@ -35,14 +35,14 @@ export function ProjectGallery({ images, title }: ProjectGalleryProps) {
         <div className="flex items-center gap-4">
           <button
             onClick={() => scrollGallery('left')}
-            className="p-2 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+            className="p-2 text-dark-500 dark:text-gray-400 hover:text-dark-900 dark:hover:text-white transition-colors"
             aria-label="Scroll left"
           >
             <ArrowLeftIcon className="w-5 h-5" />
           </button>
           <button
             onClick={() => scrollGallery('right')}
-            className="p-2 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+            className="p-2 text-dark-500 dark:text-gray-400 hover:text-dark-900 dark:hover:text-white transition-colors"
             aria-label="Scroll right"
           >
             <ArrowRightIcon className="w-5 h-5" />
@@ -60,7 +60,7 @@ export function ProjectGallery({ images, title }: ProjectGalleryProps) {
           return (
             <div 
               key={index}
-              className="flex-shrink-0 h-[400px] rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-900"
+              className="flex-shrink-0 h-[400px] rounded-lg overflow-hidden bg-dark-100 dark:bg-dark-100"
             >
               <Image
                 src={imageUrl}

@@ -64,7 +64,7 @@ export default function Contact() {
         <div className="space-y-16">
           <div>
             <h1 className="text-3xl font-medium mb-6">Contact</h1>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-dark-600 dark:text-gray-400">
               Let's discuss your project and explore how we can create something
               meaningful together.
             </p>
@@ -74,7 +74,7 @@ export default function Contact() {
             {contactInfo.map((info) => (
               <div key={info.label} className="space-y-2">
                 <div className={`${info.color} h-1 w-8`} />
-                <p className="text-sm text-gray-500 dark:text-gray-400">
+                <p className="text-sm text-dark-500 dark:text-gray-400">
                   {info.label}
                 </p>
                 <p className="font-medium">{info.value}</p>

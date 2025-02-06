@@ -70,7 +70,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <Link
             prefetch={true}
         href="/portfolio"
-        className="inline-flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white mb-16"
+        className="inline-flex items-center space-x-2 text-sm text-dark-600 dark:text-gray-400 hover:text-dark-900 dark:hover:text-white mb-16"
       >
         <ArrowLeftIcon className="w-4 h-4" />
         <span>Back to Portfolio</span>
@@ -81,7 +81,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <div>
           <div className="space-y-6 mb-8">
             <h1 className="text-3xl font-medium">{project.title}</h1>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-dark-600 dark:text-gray-400">
               {project.description}
             </p>
           </div>
@@ -89,26 +89,26 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <dl className="grid grid-cols-2 gap-8">
             {project.client && (
               <div>
-                <dt className="text-sm text-gray-500 dark:text-gray-400 mb-1">
+                <dt className="text-sm text-dark-500 dark:text-gray-400 mb-1">
                   Client
                 </dt>
                 <dd className="font-medium">{project.client}</dd>
               </div>
             )}
             <div>
-              <dt className="text-sm text-gray-500 dark:text-gray-400 mb-1">
+              <dt className="text-sm text-dark-500 dark:text-gray-400 mb-1">
                 Year
               </dt>
               <dd className="font-medium">{project.year}</dd>
             </div>
             <div>
-              <dt className="text-sm text-gray-500 dark:text-gray-400 mb-1">
+              <dt className="text-sm text-dark-500 dark:text-gray-400 mb-1">
                 Category
               </dt>
               <dd className="font-medium">{project.category}</dd>
             </div>
             <div>
-              <dt className="text-sm text-gray-500 dark:text-gray-400 mb-1">
+              <dt className="text-sm text-dark-500 dark:text-gray-400 mb-1">
                 Services
               </dt>
               <dd className="font-medium">{project.services.join(", ")}</dd>
@@ -137,7 +137,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <section>
             <h2 className="text-2xl font-medium mb-8">Challenge</h2>
             <div className="grid md:grid-cols-[2fr,3fr] gap-16">
-              <p className="text-gray-600 dark:text-gray-400">
+              <p className="text-dark-600 dark:text-gray-400">
                 {project.challenge}
               </p>
             </div>
@@ -149,7 +149,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <section>
             <h2 className="text-2xl font-medium mb-8">Solution</h2>
             <div className="grid md:grid-cols-[2fr,3fr] gap-16">
-              <p className="text-gray-600 dark:text-gray-400">
+              <p className="text-dark-600 dark:text-gray-400">
                 {project.solution}
               </p>
             </div>
@@ -166,7 +166,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <section>
             <h2 className="text-2xl font-medium mb-8">Outcome</h2>
             <div className="grid md:grid-cols-[2fr,3fr] gap-16">
-              <p className="text-gray-600 dark:text-gray-400">
+              <p className="text-dark-600 dark:text-gray-400">
                 {project.outcome}
               </p>
             </div>
@@ -175,7 +175,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
         {/* Testimonial */}
         {project.testimonial && (
-          <section className="border-t border-gray-200 dark:border-gray-800 pt-16">
+          <section className="border-t border-dark-200 dark:border-dark-800 pt-16">
             <blockquote className=" gap-16">
               <div>
                 <p className="text-xl font-medium mb-6">
@@ -198,7 +198,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   )}
                   <div>
                     <p className="font-medium">{project.testimonial.author}</p>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                    <p className="text-sm text-dark-500 dark:text-gray-400">
                       {project.testimonial.role}
                     </p>
                   </div>

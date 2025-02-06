@@ -7,6 +7,9 @@ const config: Config = {
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   darkMode: 'class',
+  future: {
+    hoverOnlyWhenSupported: true,
+  },
   theme: {
     extend: {
       fontFamily: {
@@ -22,12 +25,25 @@ const config: Config = {
           dark: '#EEEEEE',
         },
         accent: {
-          blue: '#E6F3FF',
+          primary: '#2B2B2B',
+          secondary: '#404040',
+          dark: '#E5E5E5',
           green: '#E7F5E8',
           purple: '#F3E8FF',
           pink: '#FCE7F3',
           yellow: '#FEF3C7',
         },
+        dark: {
+          100: '#1A1A1A',
+          200: '#242424',
+          300: '#2E2E2E',
+          400: '#383838',
+          500: '#424242',
+          600: '#4C4C4C',
+          700: '#565656',
+          800: '#606060',
+          900: '#6A6A6A',
+        }
       },
       boxShadow: {
         'subtle': '0 2px 10px rgba(0, 0, 0, 0.05)',
@@ -41,7 +57,9 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    require('@tailwindcss/typography'),
+  ],
 }
 
 export default config;

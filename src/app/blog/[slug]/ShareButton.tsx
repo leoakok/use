@@ -85,7 +85,7 @@ export function ShareButton({ title, description, imageUrl }: ShareButtonProps) 
     <div className="flex items-center gap-2">
       <button
         onClick={handleShare}
-        className="inline-flex items-center gap-2 px-3 py-1 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white border border-gray-200 dark:border-gray-800 rounded-lg hover:border-gray-300 dark:hover:border-gray-700 transition-colors"
+        className="inline-flex items-center gap-2 px-3 py-1 text-sm text-dark-600 dark:text-gray-400 hover:text-dark-900 dark:hover:text-white border border-dark-200 dark:border-dark-800 rounded-lg hover:border-dark-300 dark:hover:border-dark-700 transition-colors"
       >
         <ShareIcon className="w-4 h-4" />
         <span>{isShared ? 'Shared!' : 'Share'}</span>
@@ -103,7 +103,7 @@ export function ShareButton({ title, description, imageUrl }: ShareButtonProps) 
 
       <button
         onClick={handleXShare}
-        className="inline-flex items-center gap-2 px-3 py-1 text-sm text-gray-900 dark:text-white hover:text-white dark:hover:text-black border border-gray-900 dark:border-white hover:bg-gray-900 dark:hover:bg-white rounded-lg transition-colors"
+        className="inline-flex items-center gap-2 px-3 py-1 text-sm text-dark-900 dark:text-white hover:text-white dark:hover:text-black border border-dark-900 dark:border-white hover:bg-dark-100 dark:hover:bg-white rounded-lg transition-colors"
         aria-label="Share on X"
       >
         <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">

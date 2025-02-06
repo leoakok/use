@@ -35,7 +35,7 @@ export default function Privacy() {
     <>
       <header className="mb-24">
         <h1 className="text-3xl font-medium mb-6">Privacy Policy</h1>
-        <p className="text-gray-600 dark:text-gray-400">
+        <p className="text-dark-600 dark:text-gray-400">
           Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
         </p>
       </header>

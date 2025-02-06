@@ -82,7 +82,7 @@ export default async function BlogPostPage({ params }: Props) {
         <Link
             prefetch={true}
           href="/blog"
-          className="inline-flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
+          className="inline-flex items-center space-x-2 text-sm text-dark-600 dark:text-gray-400 hover:text-dark-900 dark:hover:text-white"
         >
           <ArrowLeftIcon className="w-4 h-4" />
           <span>Back to Journal</span>
@@ -102,11 +102,11 @@ export default async function BlogPostPage({ params }: Props) {
       <header className="mb-16">
         <div className="space-y-6">
           <div className="flex items-baseline justify-between">
-            <span className="text-sm text-gray-500">{post.category}</span>
+            <span className="text-sm text-dark-500">{post.category}</span>
             <span className="text-sm">{post.date}</span>
           </div>
           <h1 className="text-3xl font-medium">{post.title}</h1>
-          <p className="text-gray-600 dark:text-gray-400">{post.description}</p>
+          <p className="text-dark-600 dark:text-gray-400">{post.description}</p>
         </div>
 
         <div className="flex items-center space-x-4 mt-8">
@@ -124,7 +124,7 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
           <div>
             <p className="font-medium">{post.author.name}</p>
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+            <p className="text-sm text-dark-500 dark:text-gray-400">
               {post.author.role} • {post.readTime}
             </p>
           </div>

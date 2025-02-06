@@ -44,7 +44,7 @@ export default async function Services() {
     <>
       <header className="mb-24">
         <h1 className="text-3xl font-medium mb-6">Services</h1>
-        <p className="text-gray-600 dark:text-gray-400 max-w-lg">
+        <p className="text-dark-600 dark:text-gray-400 max-w-lg">
           We believe in Dieter Rams' principle that good design is as little
           design as possible. Our services focus on what truly matters for your
           digital success.
@@ -61,7 +61,7 @@ export default async function Services() {
           >
             <article className="grid md:grid-cols-[1fr,2fr] gap-16 items-start">
               <div className="space-y-6">
-                <div className="w-16 h-16 rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-900">
+                <div className="w-16 h-16 rounded-lg overflow-hidden bg-dark-100 dark:bg-dark-100">
                   <Image
                     src={
                       service.icon
@@ -83,16 +83,16 @@ export default async function Services() {
                 </div>
                 <div>
                   <h2 className="text-2xl font-medium mb-2">{service.title}</h2>
-                  <p className="text-gray-600 dark:text-gray-400 mb-4">
+                  <p className="text-dark-600 dark:text-gray-400 mb-4">
                     {service.description}
                   </p>
-                  <div className="flex items-center text-sm text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white transition-colors">
+                  <div className="flex items-center text-sm text-dark-500 dark:text-gray-400 group-hover:text-dark-900 dark:group-hover:text-white transition-colors">
                     <span className="mr-2">Learn More</span>
                     <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </div>
                 </div>
               </div>
-              <div className="aspect-[4/3] rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-900">
+              <div className="aspect-[4/3] rounded-lg overflow-hidden bg-dark-100 dark:bg-dark-100">
                 {service.coverImage && (
                   <Image
                     src={service.coverImage?.url}
@@ -112,26 +112,26 @@ export default async function Services() {
       </div>
 
       {/* Principles Section */}
-      <section className="mt-32 border-t border-gray-200 dark:border-gray-800 pt-16">
+      <section className="mt-32 border-t border-dark-200 dark:border-dark-800 pt-16">
         <h2 className="text-2xl font-medium mb-12">Our Design Principles</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
           <div>
             <h3 className="text-lg font-medium mb-4">Innovative</h3>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-dark-600 dark:text-gray-400">
               Good design is innovative. We create solutions that push
               boundaries while remaining focused on user needs.
             </p>
           </div>
           <div>
             <h3 className="text-lg font-medium mb-4">Useful</h3>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-dark-600 dark:text-gray-400">
               Good design makes a product useful. We prioritize functionality
               and user experience in every project.
             </p>
           </div>
           <div>
             <h3 className="text-lg font-medium mb-4">Long-lasting</h3>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-dark-600 dark:text-gray-400">
               Good design is long-lasting. We create timeless solutions that
               avoid trendy gimmicks.
             </p>

@@ -46,7 +46,7 @@ export default async function Team() {
     <>
       <header className="mb-24">
         <h1 className="text-3xl font-medium mb-6">Our Team</h1>
-        <p className="text-gray-600 dark:text-gray-400 max-w-lg">
+        <p className="text-dark-600 dark:text-gray-400 max-w-lg">
           A collective of designers and developers dedicated to creating
           meaningful digital experiences through minimalist design.
         </p>
@@ -57,19 +57,19 @@ export default async function Team() {
       </Suspense>
 
       {/* Values Section */}
-      <section className="mt-32 border-t border-gray-200 dark:border-gray-800 pt-16">
+      <section className="mt-32 border-t border-dark-200 dark:border-dark-800 pt-16">
         <h2 className="text-2xl font-medium mb-12">Our Values</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
           <div>
             <h3 className="text-lg font-medium mb-4">Less, but better</h3>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-dark-600 dark:text-gray-400">
               We believe in the power of reduction and focus on what truly
               matters in every project we undertake.
             </p>
           </div>
           <div>
             <h3 className="text-lg font-medium mb-4">Form follows function</h3>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-dark-600 dark:text-gray-400">
               Every design decision is driven by purpose and functionality,
               creating meaningful user experiences.
             </p>
@@ -78,11 +78,11 @@ export default async function Team() {
       </section>
 
       {/* Join Us Section */}
-      <section className="mt-32 border-t border-gray-200 dark:border-gray-800 pt-16">
+      <section className="mt-32 border-t border-dark-200 dark:border-dark-800 pt-16">
         <div className="flex flex-col md:flex-row justify-between items-start gap-8">
           <div>
             <h2 className="text-2xl font-medium mb-4">Join Our Team</h2>
-            <p className="text-gray-600 dark:text-gray-400 max-w-lg">
+            <p className="text-dark-600 dark:text-gray-400 max-w-lg">
               We're always looking for talented individuals who share our passion for 
               minimalist design and meaningful digital experiences.
             </p>
@@ -90,7 +90,7 @@ export default async function Team() {
           <Link
             prefetch={true}
             href="/careers"
-            className="group inline-flex items-center text-sm hover:text-gray-900 dark:hover:text-white transition-colors"
+            className="group inline-flex items-center text-sm hover:text-dark-900 dark:hover:text-white transition-colors"
           >
             <span className="mr-2">View Open Positions</span>
             <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />

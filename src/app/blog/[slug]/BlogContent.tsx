@@ -21,7 +21,7 @@ export function BlogContent({ content }: BlogContentProps) {
       <Link
             prefetch={true} 
         href={href || '#'} 
-        className="border-b border-gray-200 dark:border-gray-800 hover:border-gray-900 dark:hover:border-gray-100 transition-colors"
+        className="border-b border-dark-200 dark:border-dark-800 hover:border-dark-900 dark:hover:border-dark-100 transition-colors"
         target={href?.startsWith('http') ? '_blank' : undefined}
         rel={href?.startsWith('http') ? 'noopener noreferrer' : undefined}
       >
@@ -50,18 +50,18 @@ export function BlogContent({ content }: BlogContentProps) {
       <li className="mb-2">{children}</li>
     ),
     blockquote: ({ children }) => (
-      <blockquote className="border-l-4 border-gray-200 dark:border-gray-800 pl-4 italic my-6">
+      <blockquote className="border-l-4 border-dark-200 dark:border-dark-800 pl-4 italic my-6">
         {children}
       </blockquote>
     ),
     code: ({ inline, className, children }: CodeProps) => {
       const match = /language-(\w+)/.exec(className || '');
       return inline ? (
-        <code className="bg-gray-100 dark:bg-gray-800 rounded px-1 py-0.5">
+        <code className="bg-dark-100 dark:bg-dark-800 rounded px-1 py-0.5">
           {children}
         </code>
       ) : (
-        <pre className="bg-gray-100 dark:bg-gray-800 rounded p-4 my-4 overflow-auto">
+        <pre className="bg-dark-100 dark:bg-dark-800 rounded p-4 my-4 overflow-auto">
           <code className={className}>{children}</code>
         </pre>
       );

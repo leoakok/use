@@ -18,13 +18,13 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-8 bg-gray-50 dark:bg-gray-900 rounded-lg p-8"
+      className="space-y-8 bg-dark-50 dark:bg-dark-100 rounded-lg p-8"
     >
       <div className="space-y-6">
         <div>
           <label
             htmlFor="name"
-            className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+            className="block text-sm font-medium text-dark-700 dark:text-gray-300 mb-2"
           >
             Name
           </label>
@@ -44,7 +44,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="email"
-            className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+            className="block text-sm font-medium text-dark-700 dark:text-gray-300 mb-2"
           >
             Email
           </label>
@@ -64,7 +64,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="message"
-            className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+            className="block text-sm font-medium text-dark-700 dark:text-gray-300 mb-2"
           >
             Message
           </label>
