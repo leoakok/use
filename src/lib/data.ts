@@ -8,9 +8,8 @@ import {
   getProjectBySlugFromAirtable,
 } from "./airtable";
 import Airtable from "airtable";
-import { cache } from "react";
 import { SiAirtable } from "react-icons/si";
-import { IconType } from "react-icons/lib";
+import { IconType } from "react-icons";
 
 // Types
 export interface TeamMember {

@@ -75,7 +75,7 @@ export function Navbar() {
               </div>
             </Link>
 
-            <div className="hidden md:flex items-center space-x-8">
+            <div className="hidden lg:flex items-center space-x-8">
               {navigation.map((item) => (
                 <div
                   key={item.name}

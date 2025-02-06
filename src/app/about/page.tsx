@@ -104,7 +104,7 @@ export default function About() {
         <div className="grid md:grid-cols-[2fr,3fr] gap-16">
           <div>
             <p className="text-dark-600 dark:text-gray-400">
-              We are a design agency guided by Dieter Rams' principles of good design. 
+              We are a design agency guided by Dieter Rams&apos; principles of good design. 
               Our mission is to create digital experiences that are innovative, useful, 
               and environmentally friendly.
             </p>

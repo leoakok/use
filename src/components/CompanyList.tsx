@@ -12,7 +12,7 @@ interface CompanyListProps {
 export default function CompanyList({ companies }: CompanyListProps) {
   return (
     <div className="grid lg:grid-cols-2 gap-x-8 gap-y-6">
-      {companies.map((company, index) => (
+      {companies.map((company) => (
         <Link
           prefetch={true}
           key={company.id}

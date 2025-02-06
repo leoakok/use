@@ -7,13 +7,15 @@ import { Metadata } from "next";
 
 export const revalidate = 3600;
 
-interface ServicePageProps {
-  params: {
+type Props = {
+  params: Promise<{
     slug: string;
-  };
-}
+  }>;
+};
 
-export async function generateMetadata({ params }: ServicePageProps): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
+
   const service = await getServiceBySlugFromAirtable(params.slug);
 
   if (!service) {
@@ -48,7 +50,8 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   };
 }
 
-export default async function ServicePage({ params }: ServicePageProps) {
+export default async function ServicePage(props: Props) {
+  const params = await props.params;
   const service = await getServiceBySlugFromAirtable(params.slug);
 
   if (!service) {
@@ -137,7 +140,8 @@ export default async function ServicePage({ params }: ServicePageProps) {
             <div>
               <h2 className="text-2xl font-medium mb-4">Start a Project</h2>
               <p className="text-dark-600 dark:text-gray-400 mb-8">
-                Let's discuss how we can help you achieve your goals with our {service.title.toLowerCase()} services.
+                Let&apos;s discuss how we can help you achieve your goals with
+                our {service.title.toLowerCase()} services.
               </p>
               <Link
                 prefetch={true}
@@ -152,4 +156,4 @@ export default async function ServicePage({ params }: ServicePageProps) {
       </div>
     </>
   );
-} 
+}

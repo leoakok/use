@@ -109,6 +109,9 @@ export default function Privacy() {
             cookies through your browser settings. Essential cookies cannot be disabled 
             as they are necessary for the website to function properly.
           </p>
+          <p className="text-dark-600 dark:text-gray-400">
+            A &ldquo;cookie&rdquo; is a small text file that websites save on your computer or mobile device.
+          </p>
         </section>
 
         <section className="mb-16">
@@ -133,7 +136,7 @@ export default function Privacy() {
           <p>
             We may update this privacy policy from time to time. We will notify you 
             of any changes by posting the new policy on this page and updating the 
-            "Last updated" date.
+            &ldquo;Last updated&rdquo; date.
           </p>
         </section>
 

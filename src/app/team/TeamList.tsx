@@ -30,7 +30,7 @@ function TeamSkeleton() {
 export default function TeamList({ team }: TeamListProps) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
-      {team.map((member, index) => (
+      {team.map((member) => (
         <article key={member.id} className="group space-y-6">
           <div className="aspect-[4/3] rounded-lg overflow-hidden">
             <Image

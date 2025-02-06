@@ -1,6 +1,5 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRightIcon } from "@heroicons/react/24/outline";
 
 export const revalidate = 3600; // Revalidate every hour
 

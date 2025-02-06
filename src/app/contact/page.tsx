@@ -65,7 +65,7 @@ export default function Contact() {
           <div>
             <h1 className="text-3xl font-medium mb-6">Contact</h1>
             <p className="text-dark-600 dark:text-gray-400">
-              Let's discuss your project and explore how we can create something
+              Let&apos;s discuss your project and explore how we can create something
               meaningful together.
             </p>
           </div>

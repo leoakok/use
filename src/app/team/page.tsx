@@ -41,12 +41,12 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function Team() {
+export default function Team() {
   return (
     <>
       <header className="mb-24">
         <h1 className="text-3xl font-medium mb-6">Our Team</h1>
-        <p className="text-dark-600 dark:text-gray-400 max-w-lg">
+        <p className="text-dark-600 dark:text-gray-400">
           A collective of designers and developers dedicated to creating
           meaningful digital experiences through minimalist design.
         </p>
@@ -83,7 +83,7 @@ export default async function Team() {
           <div>
             <h2 className="text-2xl font-medium mb-4">Join Our Team</h2>
             <p className="text-dark-600 dark:text-gray-400 max-w-lg">
-              We're always looking for talented individuals who share our passion for 
+              We&apos;re always looking for talented individuals who share our passion for 
               minimalist design and meaningful digital experiences.
             </p>
           </div>

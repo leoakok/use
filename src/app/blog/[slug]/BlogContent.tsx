@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -9,28 +9,26 @@ interface BlogContentProps {
   content: string;
 }
 
-interface CodeProps {
+interface CodeBlockProps {
   inline?: boolean;
   className?: string;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }
 
 export function BlogContent({ content }: BlogContentProps) {
   const components: Partial<Components> = {
     a: ({ href, children }) => (
       <Link
-            prefetch={true} 
-        href={href || '#'} 
+        prefetch={true}
+        href={href || "#"}
         className="border-b border-dark-200 dark:border-dark-800 hover:border-dark-900 dark:hover:border-dark-100 transition-colors"
-        target={href?.startsWith('http') ? '_blank' : undefined}
-        rel={href?.startsWith('http') ? 'noopener noreferrer' : undefined}
+        target={href?.startsWith("http") ? "_blank" : undefined}
+        rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
       >
         {children}
       </Link>
     ),
-    p: ({ children }) => (
-      <p className="mb-4 leading-relaxed">{children}</p>
-    ),
+    p: ({ children }) => <p className="mb-4 leading-relaxed">{children}</p>,
     strong: ({ children }) => (
       <strong className="font-semibold">{children}</strong>
     ),
@@ -46,16 +44,13 @@ export function BlogContent({ content }: BlogContentProps) {
     ol: ({ children }) => (
       <ol className="list-decimal list-inside mb-4">{children}</ol>
     ),
-    li: ({ children }) => (
-      <li className="mb-2">{children}</li>
-    ),
+    li: ({ children }) => <li className="mb-2">{children}</li>,
     blockquote: ({ children }) => (
       <blockquote className="border-l-4 border-dark-200 dark:border-dark-800 pl-4 italic my-6">
         {children}
       </blockquote>
     ),
-    code: ({ inline, className, children }: CodeProps) => {
-      const match = /language-(\w+)/.exec(className || '');
+    code: ({ inline, className, children }: CodeBlockProps) => {
       return inline ? (
         <code className="bg-dark-100 dark:bg-dark-800 rounded px-1 py-0.5">
           {children}
@@ -70,12 +65,9 @@ export function BlogContent({ content }: BlogContentProps) {
 
   return (
     <article className="prose prose-lg dark:prose-invert max-w-none">
-      <ReactMarkdown 
-        remarkPlugins={[remarkGfm]}
-        components={components}
-      >
+      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
         {content}
       </ReactMarkdown>
     </article>
   );
-} 
+}

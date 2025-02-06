@@ -6,7 +6,6 @@ import {
   getCompaniesFromAirtable,
   getTestimonialsFromAirtable,
 } from "@/lib/airtable";
-import { getBadges } from "@/lib/data";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { Suspense } from "react";
 import CompanyList from "@/components/CompanyList";
@@ -42,7 +41,6 @@ export const revalidate = 3600; // Revalidate every hour
 export default async function Home() {
   const projects = await getProjectsFromAirtable();
   const posts = await getBlogPostsFromAirtable();
-  const badges = await getBadges();
   const testimonials = await getTestimonialsFromAirtable();
 
   if (!projects) return null;
@@ -50,139 +48,21 @@ export default async function Home() {
   return (
     <>
       {/* Hero Section */}
-      <header className="mb-24">
-        <div className="flex flex-col gap-4 mb-16">
-          {/* Badges */}
-          <div className="flex flex-wrap gap-4">
-            {badges.map((badge) => (
-              <Link
-                prefetch={true}
-                key={badge.id}
-                href={badge.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-3 py-1 text-sm text-dark-600 dark:text-gray-400 bg-dark-50 dark:bg-dark-100 rounded-lg hover:bg-gray-200 dark:hover:bg-dark-300 transition-colors"
-              >
-                <badge.image className="w-4 h-4" />
-                <span>{badge.name}</span>
-              </Link>
-            ))}
-          </div>
-          {/* Profile Links */}
-          <div className="flex flex-wrap gap-4">
-            <Link
-              prefetch={true}
-              href="https://clutch.co/profile/agency"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-dark-600 dark:text-gray-400 hover:text-dark-900 dark:hover:text-white flex items-center gap-2"
-            >
-              <span>View on Clutch</span>
-              <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-            <span className="text-dark-300 dark:text-gray-700">•</span>
-            <Link
-              prefetch={true}
-              href="https://www.behance.net/agency"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-dark-600 dark:text-gray-400 hover:text-dark-900 dark:hover:text-white flex items-center gap-2"
-            >
-              <span>View on Behance</span>
-              <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-            <span className="text-dark-300 dark:text-gray-700">•</span>
-            <Link
-              prefetch={true}
-              href="https://dribbble.com/agency"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-dark-600 dark:text-gray-400 hover:text-dark-900 dark:hover:text-white flex items-center gap-2"
-            >
-              <span>View on Dribbble</span>
-              <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </div>
-        </div>
-        {/*         <div className="grid md:grid-cols-[2fr,3fr] gap-16 items-start">
-         */}{" "}
-        <div className="space-y-8">
-          <h1 className="text-4xl font-medium max-w-2xl">
-            We assist brands to use technology efficiently.
-          </h1>
-          {/*             <h1 className="text-3xl font-medium">Design that serves purpose</h1>
-            <p className="text-dark-600 dark:text-gray-400">
-              We create digital experiences that embody Dieter Rams' principles:
-              clear, honest, and focused on what matters.
-            </p> */}
-          <div className="flex flex-wrap gap-4">
-            <Link
-              prefetch={true}
-              href="/contact"
-              className="group flex items-center text-base"
-            >
-              <span className="mr-2">Start a Project</span>
-              <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-            <span className="text-dark-300 dark:text-gray-700">•</span>
-            <Link
-              prefetch={true}
-              href="/contact"
-              className="group flex items-center text-base"
-            >
-              <span className="mr-2">Schedule a Call</span>
-              <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </div>
-        </div>
-        {/* <div className="aspect-[4/3] rounded-lg overflow-hidden bg-dark-50 dark:bg-dark-100 border border-dark-200 dark:border-dark-800 p-8">
-            <div className="h-full flex flex-col">
-              <div className="flex-1 grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <div className="text-xs text-dark-500 dark:text-gray-400">
-                    Projects Completed
-                  </div>
-                  <div className="text-3xl font-medium">150+</div>
-                </div>
-                <div className="space-y-2">
-                  <div className="text-xs text-dark-500 dark:text-gray-400">
-                    Years of Experience
-                  </div>
-                  <div className="text-3xl font-medium">10+</div>
-                </div>
-                <div className="space-y-2">
-                  <div className="text-xs text-dark-500 dark:text-gray-400">
-                    Client Satisfaction
-                  </div>
-                  <div className="text-3xl font-medium">98%</div>
-                </div>
-                <div className="space-y-2">
-                  <div className="text-xs text-dark-500 dark:text-gray-400">
-                    Team Members
-                  </div>
-                  <div className="text-3xl font-medium">25+</div>
-                </div>
-              </div>
-              <div className="mt-8 pt-8 border-t border-dark-200 dark:border-dark-800">
-                <blockquote className="text-dark-600 dark:text-gray-400 text-sm leading-relaxed">
-                  "Good design is as little design as possible. Less, but better
-                  – because it concentrates on the essential aspects, and the
-                  products are not burdened with non-essentials."
-                  <footer className="mt-2 text-xs text-dark-500">
-                    — Dieter Rams
-                  </footer>
-                </blockquote>
-              </div>
-            </div>
-          </div> */}
-        {/*         </div>
-         */}{" "}
-      </header>
+      <section className="mb-32">
+        <h1 className="text-4xl font-medium mb-6">
+          We create meaningful digital experiences through minimalist design
+          principles.
+        </h1>
+        <p className="text-dark-600 dark:text-gray-400 max-w-lg">
+          Our approach is guided by Dieter Rams&apos; principles of good design,
+          focusing on innovation, usefulness, and environmental consciousness.
+        </p>
+      </section>
 
       {/* Companies Section */}
       <section className="py-32 border-t border-dark-200 dark:border-dark-800">
         <h2 className="text-3xl font-medium mb-16">
-          Companies We've Worked With
+          Companies We&apos;ve Worked With
         </h2>
         <Suspense fallback={<CompanySkeleton />}>
           <CompanyListWrapper />
@@ -204,7 +84,7 @@ export default async function Home() {
             </Link>
           </div>
           <div className="space-y-32">
-            {projects.map((project, index) => (
+            {projects.map((project) => (
               <Link
                 prefetch={true}
                 key={project.id}
@@ -300,7 +180,7 @@ export default async function Home() {
                   <div>
                     <blockquote>
                       <p className="text-lg text-dark-600 dark:text-gray-400 mb-6 leading-relaxed">
-                        "{testimonial.quote}"
+                        &quot;{testimonial.quote}&quot;
                       </p>
                     </blockquote>
                     <div className="flex items-center text-sm text-dark-500 dark:text-gray-400 group-hover:text-dark-900 dark:group-hover:text-white transition-colors">

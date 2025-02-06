@@ -8,14 +8,15 @@ import { ProjectGallery } from "./ProjectGallery";
 
 export const revalidate = 3600; // Revalidate every hour
 
-interface ProjectPageProps {
-  params: {
+type Props = {
+  params: Promise<{
     slug: string;
-  };
-}
+  }>;
+};
 
 // Generate metadata for the page
-export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
   const project = await getProjectBySlugFromAirtable(params.slug);
 
   if (!project) {
@@ -26,7 +27,8 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   }
 
   // Get the actual cover image URL
-  const imageUrl = project.coverImage?.thumbnails?.full?.url || project.coverImage?.url;
+  const imageUrl =
+    project.coverImage?.thumbnails?.full?.url || project.coverImage?.url;
 
   return {
     title: `${project.title} | Design Portfolio`,
@@ -57,7 +59,8 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   };
 }
 
-export default async function ProjectPage({ params }: ProjectPageProps) {
+export default async function ProjectPage(props: Props) {
+  const params = await props.params;
   const project = await getProjectBySlugFromAirtable(params.slug);
 
   if (!project) {
@@ -68,7 +71,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     <>
       {/* Back Link */}
       <Link
-            prefetch={true}
+        prefetch={true}
         href="/portfolio"
         className="inline-flex items-center space-x-2 text-sm text-dark-600 dark:text-gray-400 hover:text-dark-900 dark:hover:text-white mb-16"
       >
@@ -179,7 +182,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <blockquote className=" gap-16">
               <div>
                 <p className="text-xl font-medium mb-6">
-                  "{project.testimonial.quote}"
+                  &quot;{project.testimonial.quote}&quot;
                 </p>
                 <div className="flex items-center space-x-4">
                   {project.testimonial.image && (

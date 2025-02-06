@@ -7,7 +7,6 @@ import { Footer } from "@/components/Footer";
 import { PageTransition } from "@/components/PageTransition";
 import { CookieConsent } from "@/components/CookieConsent";
 import { SchemaOrg } from "@/components/SchemaOrg";
-import dynamic from 'next/dynamic';
 
 const inter = Inter({
   subsets: ["latin"],

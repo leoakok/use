@@ -9,14 +9,16 @@ import { Metadata } from "next";
 
 export const revalidate = 3600; // Revalidate every hour
 
-interface Props {
-  params: {
+type Props = {
+  params: Promise<{
     slug: string;
-  };
-}
+  }>;
+};
 
 // Generate metadata for the page
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
+
   const post = await getBlogPostBySlug(params.slug);
 
   if (!post) {
@@ -68,7 +70,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function BlogPostPage({ params }: Props) {
+export default async function BlogPostPage(props: Props) {
+  const params = await props.params;
   const post = await getBlogPostBySlug(params.slug);
 
   if (!post) {
@@ -80,7 +83,7 @@ export default async function BlogPostPage({ params }: Props) {
       {/* Back Link */}
       <div className="flex justify-between items-center mb-16">
         <Link
-            prefetch={true}
+          prefetch={true}
           href="/blog"
           className="inline-flex items-center space-x-2 text-sm text-dark-600 dark:text-gray-400 hover:text-dark-900 dark:hover:text-white"
         >
@@ -90,11 +93,7 @@ export default async function BlogPostPage({ params }: Props) {
         <ShareButton
           title={post.title}
           description={post.description}
-          imageUrl={
-            typeof post.coverImage === "string"
-              ? post.coverImage
-              : post.coverImage?.thumbnails?.full?.url || post.coverImage?.url
-          }
+          imageUrl={post.coverImage?.url}
         />
       </div>
 

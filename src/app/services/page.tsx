@@ -1,14 +1,11 @@
 import { getServicesFromAirtable } from "@/lib/airtable";
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { Metadata } from "next";
+import { Suspense } from "react";
+import ServicesList, { ServicesSkeleton } from "./ServicesList";
 
 export const revalidate = 3600; // Revalidate every hour
 
 export async function generateMetadata(): Promise<Metadata> {
-  const services = await getServicesFromAirtable();
-
   const title = "Services | Design Agency";
   const description =
     "Our design services follow Dieter Rams' principles: less, but better. We create digital experiences that are innovative, useful, and built to last.";
@@ -37,79 +34,26 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function Services() {
+async function ServicesListWrapper() {
   const services = await getServicesFromAirtable();
+  return <ServicesList services={services} />;
+}
 
+export default async function Services() {
   return (
     <>
       <header className="mb-24">
         <h1 className="text-3xl font-medium mb-6">Services</h1>
         <p className="text-dark-600 dark:text-gray-400 max-w-lg">
-          We believe in Dieter Rams' principle that good design is as little
+          We believe in Dieter Rams&apos;s principle that good design is as little
           design as possible. Our services focus on what truly matters for your
           digital success.
         </p>
       </header>
 
-      <div className="grid gap-16">
-        {services.map((service, index) => (
-          <Link
-            prefetch={true}
-            key={service.id}
-            href={`/services/${service.slug}`}
-            className="group"
-          >
-            <article className="grid md:grid-cols-[1fr,2fr] gap-16 items-start">
-              <div className="space-y-6">
-                <div className="w-16 h-16 rounded-lg overflow-hidden bg-dark-100 dark:bg-dark-100">
-                  <Image
-                    src={
-                      service.icon
-                        ? service.icon?.url
-                        : "https://placehold.co/64x64"
-                    }
-                    alt={service.title}
-                    className="w-full h-full object-cover"
-                    width={64}
-                    height={64}
-                    placeholder="blur"
-                    blurDataURL={
-                      service.icon
-                        ? service.icon?.thumbnails?.small?.url
-                        : "https://placehold.co/64x64"
-                    }
-                    priority={index < 2}
-                  />
-                </div>
-                <div>
-                  <h2 className="text-2xl font-medium mb-2">{service.title}</h2>
-                  <p className="text-dark-600 dark:text-gray-400 mb-4">
-                    {service.description}
-                  </p>
-                  <div className="flex items-center text-sm text-dark-500 dark:text-gray-400 group-hover:text-dark-900 dark:group-hover:text-white transition-colors">
-                    <span className="mr-2">Learn More</span>
-                    <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </div>
-                </div>
-              </div>
-              <div className="aspect-[4/3] rounded-lg overflow-hidden bg-dark-100 dark:bg-dark-100">
-                {service.coverImage && (
-                  <Image
-                    src={service.coverImage?.url}
-                    alt={service.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    width={800}
-                    height={600}
-                    placeholder="blur"
-                    blurDataURL={service.coverImage?.thumbnails?.small?.url}
-                    loading={index < 2 ? "eager" : "lazy"}
-                  />
-                )}
-              </div>
-            </article>
-          </Link>
-        ))}
-      </div>
+      <Suspense fallback={<ServicesSkeleton />}>
+        <ServicesListWrapper />
+      </Suspense>
 
       {/* Principles Section */}
       <section className="mt-32 border-t border-dark-200 dark:border-dark-800 pt-16">

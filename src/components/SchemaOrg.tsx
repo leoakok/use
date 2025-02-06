@@ -1,8 +1,21 @@
 'use client';
 
+type SchemaType = 'Organization' | 'WebSite' | 'Article' | 'Person' | 'Service' | 'BreadcrumbList';
+
+interface SchemaData {
+  '@context'?: string;
+  '@type'?: SchemaType;
+  name?: string;
+  url?: string;
+  description?: string;
+  logo?: string;
+  image?: string;
+  [key: string]: unknown;
+}
+
 interface SchemaOrgProps {
-  type: 'Organization' | 'WebSite' | 'Article' | 'Person' | 'Service' | 'BreadcrumbList';
-  data: Record<string, any>;
+  type: SchemaType;
+  data: SchemaData;
 }
 
 export function SchemaOrg({ type, data }: SchemaOrgProps) {

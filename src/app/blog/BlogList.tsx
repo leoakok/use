@@ -81,69 +81,77 @@ export default function BlogList({ posts }: BlogListProps) {
       : posts.filter((post) => post.category === selectedTag);
 
   return (
-    <div className="space-y-16">
-      <div className="flex flex-wrap gap-2">
-        {tags.map((tag) => (
-          <button
-            key={tag}
-            onClick={() => setSelectedTag(tag)}
-            className={`px-3 py-1 text-sm rounded-lg transition-colors ${
-              selectedTag === tag
-                ? "bg-dark-100 text-white dark:bg-white dark:text-gray-900"
-                : "text-dark-600 dark:text-gray-400 hover:bg-dark-100 dark:hover:bg-dark-800"
-            }`}
-          >
-            {tag}
-          </button>
-        ))}
-      </div>
+    <>
+      {filteredPosts.length > 0 ? (
+        <div className="space-y-16">
+          <div className="flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <button
+                key={tag}
+                onClick={() => setSelectedTag(tag)}
+                className={`px-3 py-1 text-sm rounded-lg transition-colors ${
+                  selectedTag === tag
+                    ? "bg-dark-100 text-white dark:bg-white dark:text-gray-900"
+                    : "text-dark-600 dark:text-gray-400 hover:bg-dark-100 dark:hover:bg-dark-800"
+                }`}
+              >
+                {tag}
+              </button>
+            ))}
+          </div>
 
-      <div className="divide-y divide-dark-200 dark:divide-dark-800">
-        {filteredPosts.map((post, index) => (
-          <Link
-            prefetch={true}
-            key={post.id}
-            href={`/blog/${post.slug}`}
-            className="group block py-12 first:pt-0 last:pb-0"
-          >
-            <article className="flex flex-col md:flex-row gap-6 items-start relative">
-              <div className="max-w-60 aspect-video rounded-lg overflow-hidden bg-dark-100 dark:bg-dark-100 flex-shrink-0">
-                <Image
-                  src={post.coverImage?.url}
-                  alt={post.title}
-                  className="w-full h-full object-cover"
-                  width={800}
-                  height={600}
-                  placeholder="blur"
-                  blurDataURL={post.coverImage?.thumbnails?.small?.url}
-                  priority={index < 2}
-                  loading={index < 2 ? "eager" : "lazy"}
-                />
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-baseline gap-4 mb-2 text-sm text-dark-500 dark:text-gray-400">
-                  <span>{post.category}</span>
-                  <span>•</span>
-                  <span>{post.readTime}</span>
-                  <span>•</span>
-                  <span>{post.date}</span>
-                </div>
-                <h2 className="text-lg font-medium mb-2">{post.title}</h2>
-                <p className="text-dark-600 dark:text-gray-400 line-clamp-2">
-                  {post.description}
-                </p>
-              </div>
-              <div className="absolute right-0 bottom-0 md:static md:flex md:items-center">
-                <div className="flex items-center text-sm text-dark-500 dark:text-gray-400 group-hover:text-dark-900 dark:group-hover:text-white transition-colors whitespace-nowrap">
-                  <span className="mr-2">Read Post</span>
-                  <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </div>
-              </div>
-            </article>
-          </Link>
-        ))}
-      </div>
-    </div>
+          <div className="divide-y divide-dark-200 dark:divide-dark-800">
+            {filteredPosts.map((post, index) => (
+              <Link
+                prefetch={true}
+                key={post.id}
+                href={`/blog/${post.slug}`}
+                className="group block py-12 first:pt-0 last:pb-0"
+              >
+                <article className="flex flex-col md:flex-row gap-6 items-start relative">
+                  <div className="max-w-60 aspect-video rounded-lg overflow-hidden bg-dark-100 dark:bg-dark-100 flex-shrink-0">
+                    <Image
+                      src={post.coverImage?.url}
+                      alt={post.title}
+                      className="w-full h-full object-cover"
+                      width={800}
+                      height={600}
+                      placeholder="blur"
+                      blurDataURL={post.coverImage?.thumbnails?.small?.url}
+                      priority={index < 2}
+                      loading={index < 2 ? "eager" : "lazy"}
+                    />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-baseline gap-4 mb-2 text-sm text-dark-500 dark:text-gray-400">
+                      <span>{post.category}</span>
+                      <span>•</span>
+                      <span>{post.readTime}</span>
+                      <span>•</span>
+                      <span>{post.date}</span>
+                    </div>
+                    <h2 className="text-lg font-medium mb-2">{post.title}</h2>
+                    <p className="text-dark-600 dark:text-gray-400 line-clamp-2">
+                      {post.description}
+                    </p>
+                  </div>
+                  <div className="absolute right-0 bottom-0 md:static md:flex md:items-center">
+                    <div className="flex items-center text-sm text-dark-500 dark:text-gray-400 group-hover:text-dark-900 dark:group-hover:text-white transition-colors whitespace-nowrap">
+                      <span className="mr-2">Read Post</span>
+                      <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                    </div>
+                  </div>
+                </article>
+              </Link>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div className="text-center text-dark-600 dark:text-gray-400">
+          No posts found
+        </div>
+      )}
+    </>
   );
 }
 
