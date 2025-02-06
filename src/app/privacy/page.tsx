@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 
-export const revalidate = 3600; // Revalidate every hour
+export const revalidate = 300; // Revalidate every hour
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = "Privacy Policy | Design Agency";

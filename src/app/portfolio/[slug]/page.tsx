@@ -6,7 +6,7 @@ import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import { Metadata } from "next";
 import { ProjectGallery } from "./ProjectGallery";
 
-export const revalidate = 3600; // Revalidate every hour
+export const revalidate = 300; // Revalidate every hour
 
 type Props = {
   params: Promise<{

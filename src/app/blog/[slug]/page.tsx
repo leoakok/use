@@ -7,7 +7,8 @@ import { BlogContent } from "./BlogContent";
 import { ShareButton } from "./ShareButton";
 import { Metadata } from "next";
 
-export const revalidate = 3600; // Revalidate every hour
+// Set a longer revalidation time since we'll trigger manual updates
+export const revalidate = 86400; // 24 hours
 
 type Props = {
   params: Promise<{

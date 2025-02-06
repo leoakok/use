@@ -36,7 +36,7 @@ async function CompanyListWrapper() {
   return <CompanyList companies={companies} />;
 }
 
-export const revalidate = 3600; // Revalidate every hour
+export const revalidate = 300; // Revalidate every hour
 
 export default async function Home() {
   const projects = await getProjectsFromAirtable();
