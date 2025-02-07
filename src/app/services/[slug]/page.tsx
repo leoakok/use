@@ -126,7 +126,7 @@ export default async function ServicePage(props: Props) {
             {service.features.map((feature, index) => (
               <div
                 key={index}
-                className="p-8 rounded-lg bg-dark-50 dark:bg-dark-100 border border-dark-200 dark:border-dark-800"
+                className="p-8 rounded-lg bg-dark-50 dark:bg-dark-100 border border-dark-200 dark:border-gray-800"
               >
                 <p className="text-lg">{feature}</p>
               </div>
@@ -135,7 +135,7 @@ export default async function ServicePage(props: Props) {
         </section>
 
         {/* Call to Action */}
-        <section className="border-t border-dark-200 dark:border-dark-800 pt-16">
+        <section className="border-t border-dark-200 dark:border-gray-800 pt-16">
           <div className="grid md:grid-cols-[2fr,3fr] gap-16 items-center">
             <div>
               <h2 className="text-2xl font-medium mb-4">Start a Project</h2>

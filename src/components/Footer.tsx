@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 export function Footer() {
   return (
-    <footer className="border-t border-dark-200 dark:border-dark-800">
+    <footer className="border-t border-dark-200 dark:border-gray-800">
       <div className="md:container mx-auto px-8 py-16">
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-16">
@@ -90,7 +90,7 @@ export function Footer() {
               </ul>
             </div>
           </div>
-          <div className="mt-16 pt-8 border-t border-dark-200 dark:border-dark-800">
+          <div className="mt-16 pt-8 border-t border-dark-200 dark:border-gray-800">
             <div className="flex flex-col md:flex-row justify-between items-center gap-4">
               <p className="text-sm text-dark-600 dark:text-gray-400">
                 © {new Date().getFullYear()} Agency. All rights reserved.

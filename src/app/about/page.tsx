@@ -131,7 +131,7 @@ export default function About() {
       </header>
 
       {/* Mission Section */}
-      <section className="py-32 border-t border-dark-200 dark:border-dark-800">
+      <section className="py-32 border-t border-dark-200 dark:border-gray-800">
         <div className="grid md:grid-cols-2 gap-16">
           <div>
             <h2 className="text-2xl font-medium mb-6">Our Mission</h2>
@@ -154,7 +154,7 @@ export default function About() {
       </section>
 
       {/* Principles Section */}
-      <section className="py-32 border-t border-dark-200 dark:border-dark-800">
+      <section className="py-32 border-t border-dark-200 dark:border-gray-800">
         <h2 className="text-2xl font-medium mb-16">Our Design Principles</h2>
         <div className="grid md:grid-cols-2 gap-16">
           {principles.map((principle) => (
@@ -172,7 +172,7 @@ export default function About() {
       </section>
 
       {/* Values Section */}
-      <section className="py-32 border-t border-dark-200 dark:border-dark-800">
+      <section className="py-32 border-t border-dark-200 dark:border-gray-800">
         <h2 className="text-2xl font-medium mb-16">Our Values</h2>
         <div className="grid md:grid-cols-3 gap-16">
           <div>

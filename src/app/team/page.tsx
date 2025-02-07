@@ -57,7 +57,7 @@ export default function Team() {
       </Suspense>
 
       {/* Values Section */}
-      <section className="mt-32 border-t border-dark-200 dark:border-dark-800 pt-16">
+      <section className="mt-32 border-t border-dark-200 dark:border-gray-800 pt-16">
         <h2 className="text-2xl font-medium mb-12">Our Values</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
           <div>
@@ -78,7 +78,7 @@ export default function Team() {
       </section>
 
       {/* Join Us Section */}
-      <section className="mt-32 border-t border-dark-200 dark:border-dark-800 pt-16">
+      <section className="mt-32 border-t border-dark-200 dark:border-gray-800 pt-16">
         <div className="flex flex-col md:flex-row justify-between items-start gap-8">
           <div>
             <h2 className="text-2xl font-medium mb-4">Join Our Team</h2>

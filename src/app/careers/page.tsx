@@ -117,10 +117,10 @@ export default function Careers() {
       {/* Open Positions */}
       <section className="mb-32">
         <h2 className="text-2xl font-medium mb-16">Open Positions</h2>
-        <div className="overflow-hidden rounded-lg border border-dark-200 dark:border-dark-800">
+        <div className="overflow-hidden rounded-lg border border-dark-200 dark:border-gray-800">
           <table className="w-full border-collapse text-left">
             <thead>
-              <tr className="bg-dark-50 dark:bg-dark-100 border-b border-dark-200 dark:border-dark-800">
+              <tr className="bg-dark-50 dark:bg-dark-100 border-b border-dark-200 dark:border-gray-800">
                 <th scope="col" className="py-4 px-4 sm:px-6 font-medium">
                   Position
                 </th>
@@ -179,7 +179,7 @@ export default function Careers() {
       </section>
 
       {/* Benefits */}
-      <section className="py-32 border-t border-dark-200 dark:border-dark-800">
+      <section className="py-32 border-t border-dark-200 dark:border-gray-800">
         <h2 className="text-2xl font-medium mb-16">Benefits</h2>
         <div className="grid md:grid-cols-3 gap-16">
           {benefits.map((category) => (
@@ -201,7 +201,7 @@ export default function Careers() {
       </section>
 
       {/* Values */}
-      <section className="py-32 border-t border-dark-200 dark:border-dark-800">
+      <section className="py-32 border-t border-dark-200 dark:border-gray-800">
         <h2 className="text-2xl font-medium mb-16">Our Values</h2>
         <div className="grid md:grid-cols-3 gap-16">
           <div>

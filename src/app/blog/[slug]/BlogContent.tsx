@@ -21,7 +21,7 @@ export function BlogContent({ content }: BlogContentProps) {
       <Link
         prefetch={true}
         href={href || "#"}
-        className="border-b border-dark-200 dark:border-dark-800 hover:border-dark-900 dark:hover:border-dark-100 transition-colors"
+        className="border-b border-dark-200 dark:border-gray-800 hover:border-dark-900 dark:hover:border-dark-100 transition-colors"
         target={href?.startsWith("http") ? "_blank" : undefined}
         rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
       >
@@ -46,7 +46,7 @@ export function BlogContent({ content }: BlogContentProps) {
     ),
     li: ({ children }) => <li className="mb-2">{children}</li>,
     blockquote: ({ children }) => (
-      <blockquote className="border-l-4 border-dark-200 dark:border-dark-800 pl-4 italic my-6">
+      <blockquote className="border-l-4 border-dark-200 dark:border-gray-800 pl-4 italic my-6">
         {children}
       </blockquote>
     ),

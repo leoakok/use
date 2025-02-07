@@ -26,7 +26,7 @@ export function CookieConsent() {
   if (!showConsent) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 bg-white dark:bg-dark-100 border-t border-dark-200 dark:border-dark-800 p-4 md:p-6 z-50">
+    <div className="fixed bottom-0 left-0 right-0 bg-white dark:bg-dark-100 border-t border-dark-200 dark:border-gray-800 p-4 md:p-6 z-50">
       <div className="container mx-auto max-w-4xl">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex-1">

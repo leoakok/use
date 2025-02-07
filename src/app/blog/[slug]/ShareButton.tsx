@@ -85,7 +85,7 @@ export function ShareButton({ title, description }: ShareButtonProps) {
     <div className="flex items-center gap-2">
       <button
         onClick={handleShare}
-        className="inline-flex items-center gap-2 px-3 py-1 text-sm text-dark-600 dark:text-gray-400 hover:text-dark-900 dark:hover:text-white border border-dark-200 dark:border-dark-800 rounded-lg hover:border-dark-300 dark:hover:border-dark-700 transition-colors"
+        className="inline-flex items-center gap-2 px-3 py-1 text-sm text-dark-600 dark:text-gray-400 hover:text-dark-900 dark:hover:text-white border border-dark-200 dark:border-gray-800 rounded-lg hover:border-dark-300 dark:hover:border-dark-700 transition-colors"
       >
         <ShareIcon className="w-4 h-4" />
         <span>{isShared ? "Shared!" : "Share"}</span>

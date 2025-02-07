@@ -125,9 +125,9 @@ export default function BlogList({ posts }: BlogListProps) {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-baseline gap-4 mb-2 text-sm text-dark-500 dark:text-gray-400">
                       <span>{post.category}</span>
-                      <span>•</span>
+                      <span className="text-dark-300 dark:text-gray-700">•</span>
                       <span>{post.readTime}</span>
-                      <span>•</span>
+                      <span className="text-dark-300 dark:text-gray-700">•</span>
                       <span>{post.date}</span>
                     </div>
                     <h2 className="text-lg font-medium mb-2">{post.title}</h2>
@@ -135,11 +135,9 @@ export default function BlogList({ posts }: BlogListProps) {
                       {post.description}
                     </p>
                   </div>
-                  <div className="absolute right-0 bottom-0 md:static md:flex md:items-center">
-                    <div className="flex items-center text-sm text-dark-500 dark:text-gray-400 group-hover:text-dark-900 dark:group-hover:text-white transition-colors whitespace-nowrap">
-                      <span className="mr-2">Read Post</span>
-                      <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                    </div>
+                  <div className="right-0 bottom-0 flex items-center text-sm text-dark-500 dark:text-gray-400 md:opacity-0 md:group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                    <span className="mr-2">Read Post</span>
+                    <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1 flex-shrink-0" />
                   </div>
                 </article>
               </Link>

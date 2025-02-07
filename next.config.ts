@@ -4,17 +4,14 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       {
-        hostname: '**',
+        hostname: "**",
       },
-      {
-        hostname: 'images.unsplash.com',
-      }
     ],
   },
   webpack: (config) => {
     config.resolve.fallback = {
       ...config.resolve.fallback,
-      "punycode": false,
+      punycode: false,
     };
     return config;
   },

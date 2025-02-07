@@ -178,7 +178,7 @@ export default async function ProjectPage(props: Props) {
 
         {/* Testimonial */}
         {project.testimonial && (
-          <section className="border-t border-dark-200 dark:border-dark-800 pt-16">
+          <section className="border-t border-dark-200 dark:border-gray-800 pt-16">
             <blockquote className=" gap-16">
               <div>
                 <p className="text-xl font-medium mb-6">

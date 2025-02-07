@@ -56,7 +56,7 @@ export default async function Services() {
       </Suspense>
 
       {/* Principles Section */}
-      <section className="mt-32 border-t border-dark-200 dark:border-dark-800 pt-16">
+      <section className="mt-32 border-t border-dark-200 dark:border-gray-800 pt-16">
         <h2 className="text-2xl font-medium mb-12">Our Design Principles</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
           <div>

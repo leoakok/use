@@ -31,7 +31,7 @@ export default function CompanyList({ companies }: CompanyListProps) {
               loading="lazy"
             />
           </div>
-          <div className="ml-6 border-b border-dark-200 dark:border-dark-800 w-full flex items-center justify-between">
+          <div className="ml-6 border-b border-dark-200 dark:border-gray-800 w-full flex items-center justify-between">
             <span className="text-base pr-3">{company.name}</span>
             <div className="flex items-center text-sm text-dark-500 dark:text-gray-400 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity whitespace-nowrap">
               <span className="mr-2">View Work</span>
