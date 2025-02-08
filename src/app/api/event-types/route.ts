@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 
 export async function GET() {
   try {
-    const response = await fetch('https://api.cal.com/v1/event-types', {
+    const response = await fetch('https://api.cal.com/v2/event-types', {
       headers: {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${process.env.CALCOM_API_KEY}`,

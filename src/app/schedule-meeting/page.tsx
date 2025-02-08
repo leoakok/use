@@ -16,7 +16,7 @@ interface EventType {
 async function getEventTypes(): Promise<EventType[]> {
   try {
     const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/event-types`, {
-      next: { revalidate: 3600 }, // Cache for 1 hour
+      /* next: { revalidate: 3600 }, // Cache for 1 hour */
     });
     
     if (!response.ok) {
@@ -62,6 +62,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ScheduleMeeting() {
   const eventTypes = await getEventTypes();
+  console.log(await eventTypes);
   const defaultEventType = eventTypes[0]?.slug || 'useefficiently/30min';
 
   return (
