@@ -6,6 +6,8 @@ import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import { BlogContent } from "./BlogContent";
 import { ShareButton } from "./ShareButton";
 import { Metadata } from "next";
+import { SchemaOrg } from "@/components/SchemaOrg";
+import { Breadcrumb } from "@/components/Breadcrumb";
 
 // Set a longer revalidation time since we'll trigger manual updates
 export const revalidate = 86400; // 24 hours
@@ -71,8 +73,37 @@ export default async function BlogPostPage(props: Props) {
     notFound();
   }
 
+  // Generate article schema
+  const articleSchema = {
+    '@type': 'Article' as const,
+    headline: post.title,
+    description: post.description,
+    image: post.coverImage?.thumbnails?.large?.url || post.coverImage?.url,
+    datePublished: post.date,
+    author: {
+      '@type': 'Person',
+      name: post.author.name,
+      jobTitle: post.author.role,
+      image: post.author.image?.thumbnails?.large?.url || post.author.image?.url,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'UseEfficiently',
+      logo: {
+        '@type': 'ImageObject',
+        url: `${process.env.NEXT_PUBLIC_BASE_URL}/images/logo.png`,
+      },
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `${process.env.NEXT_PUBLIC_BASE_URL}/blog/${post.slug}`,
+    },
+  };
+
   return (
     <>
+      <SchemaOrg data={articleSchema} />
+      <Breadcrumb />
       {/* Back Link */}
       <div className="flex justify-between items-center mb-16">
         <Link

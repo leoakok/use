@@ -58,14 +58,14 @@ export function ProjectGallery({ images, title }: ProjectGalleryProps) {
           return (
             <div
               key={index}
-              className="flex-shrink-0 h-[400px] rounded-lg overflow-hidden bg-dark-100 dark:bg-dark-100"
+              className="flex-shrink-0 w-max h-[400px] rounded-lg overflow-hidden bg-dark-100 dark:bg-dark-100"
             >
               <Image
                 src={image?.thumbnails?.large?.url || image?.url}
                 alt={`${title} - Image ${index + 1}`}
-                className="w-full h-full object-cover"
-                width={image?.thumbnails?.large?.width || 800}
-                height={image?.thumbnails?.large?.height || 800}
+                className="w-max h-full"
+                width={image?.thumbnails?.large?.width}
+                height={image?.thumbnails?.large?.height}
                 placeholder="blur"
                 blurDataURL={image?.thumbnails?.small?.url}
                 loading="lazy"

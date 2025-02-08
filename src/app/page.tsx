@@ -5,11 +5,13 @@ import {
   getBlogPostsFromAirtable,
   getCompaniesFromAirtable,
   getTestimonialsFromAirtable,
+  getSiteConfig,
 } from "@/lib/airtable";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { Suspense } from "react";
 import CompanyList from "@/components/CompanyList";
 import { SiAirtable } from "react-icons/si";
+import { SchemaOrg } from '@/components/SchemaOrg';
 
 function CompanySkeleton() {
   return (
@@ -43,11 +45,72 @@ export default async function Home() {
   const projects = await getProjectsFromAirtable();
   const posts = await getBlogPostsFromAirtable();
   const testimonials = await getTestimonialsFromAirtable();
+  const siteConfig = await getSiteConfig();
 
   if (!projects) return null;
 
+  // Generate local business schema
+  const socialLinks = [
+    siteConfig?.socialLinks?.twitter,
+    siteConfig?.socialLinks?.linkedin,
+    siteConfig?.socialLinks?.github,
+  ].filter((link): link is string => typeof link === 'string');
+
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://useefficiently.com';
+
+  const localBusinessSchema = {
+    '@type': 'LocalBusiness' as const,
+    name: siteConfig?.siteName || 'UseEfficiently',
+    description: siteConfig?.siteDescription || 'Digital Design & Development Agency',
+    url: baseUrl,
+    logo: {
+      '@type': 'ImageObject' as const,
+      url: `${baseUrl}/images/logo.png`,
+    },
+    image: {
+      '@type': 'ImageObject' as const,
+      url: `${baseUrl}/images/office.jpg`,
+    },
+    address: {
+      '@type': 'PostalAddress' as const,
+      streetAddress: '123 Design Street',
+      addressLocality: 'San Francisco',
+      addressRegion: 'CA',
+      postalCode: '94105',
+      addressCountry: 'US',
+    },
+    geo: {
+      '@type': 'GeoCoordinates' as const,
+      latitude: 37.7749,
+      longitude: -122.4194,
+    },
+    contactPoint: [
+      {
+        '@type': 'ContactPoint' as const,
+        telephone: '+1-415-555-0123',
+        contactType: 'customer service',
+        email: siteConfig?.contactEmail || 'contact@useefficiently.com',
+        areaServed: ['US', 'GB', 'CA'],
+        availableLanguage: ['English'],
+      },
+    ],
+    sameAs: socialLinks,
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification' as const,
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        opens: '09:00',
+        closes: '17:00',
+      },
+    ],
+    priceRange: '$$$',
+    currenciesAccepted: 'USD',
+    paymentAccepted: 'Cash, Credit Card',
+  };
+
   return (
     <>
+      <SchemaOrg data={localBusinessSchema} />
       {/* Hero Section */}
       <section className="mb-32">
         <div className="flex flex-col gap-6">

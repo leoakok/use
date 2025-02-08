@@ -4,6 +4,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import { Metadata } from "next";
+import { SchemaOrg } from "@/components/SchemaOrg";
+import { Breadcrumb } from "@/components/Breadcrumb";
 
 export const revalidate = 86400;
 
@@ -19,10 +21,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const service = await getServiceBySlugFromAirtable(params.slug);
 
   if (!service) {
-    return {
-      title: "Service Not Found",
-      description: "The requested service could not be found.",
-    };
+    notFound();
   }
 
   return {
@@ -34,7 +33,9 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       type: "website",
       images: [
         {
-          url: service.coverImage?.thumbnails?.large?.url || service.coverImage?.url,
+          url:
+            service.coverImage?.thumbnails?.large?.url ||
+            service.coverImage?.url,
           width: 1200,
           height: 630,
           alt: service.title,
@@ -45,7 +46,9 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       card: "summary_large_image",
       title: `${service.title} | Services`,
       description: service.description,
-      images: [service.coverImage?.thumbnails?.large?.url || service.coverImage?.url],
+      images: [
+        service.coverImage?.thumbnails?.large?.url || service.coverImage?.url,
+      ],
     },
   };
 }
@@ -53,13 +56,53 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function ServicePage(props: Props) {
   const params = await props.params;
   const service = await getServiceBySlugFromAirtable(params.slug);
+  if (!service) return null;
 
-  if (!service) {
-    notFound();
-  }
+  // Generate service schema
+  const serviceSchema = {
+    "@type": "Service" as const,
+    name: service.title,
+    description: service.description,
+    provider: {
+      "@type": "Organization",
+      name: "UseEfficiently",
+      image: `${process.env.NEXT_PUBLIC_BASE_URL}/images/logo.png`,
+    },
+    image:
+      service.coverImage?.thumbnails?.large?.url || service.coverImage?.url,
+    offers: {
+      "@type": "Offer",
+      availability: "https://schema.org/InStock",
+    },
+    serviceType: service.title,
+    areaServed: {
+      "@type": "Place",
+      name: "Worldwide",
+    },
+  };
+
+  // Generate FAQ schema if service has features
+  const faqSchema =
+    service.features?.length > 0
+      ? {
+          "@type": "FAQPage" as const,
+          mainEntity: service.features.map((feature, index) => ({
+            "@type": "Question" as const,
+            name: `What does ${service.title} include?`,
+            acceptedAnswer: {
+              "@type": "Answer" as const,
+              text: feature,
+            },
+            position: index + 1,
+          })),
+        }
+      : null;
 
   return (
     <>
+      <SchemaOrg data={serviceSchema} />
+      {faqSchema && <SchemaOrg data={faqSchema} />}
+      <Breadcrumb />
       {/* Back Link */}
       <Link
         prefetch={true}
@@ -95,7 +138,10 @@ export default async function ServicePage(props: Props) {
 
         <div className="aspect-[4/3] rounded-lg overflow-hidden">
           <Image
-            src={service.coverImage?.thumbnails?.large?.url || service.coverImage?.url}
+            src={
+              service.coverImage?.thumbnails?.large?.url ||
+              service.coverImage?.url
+            }
             alt={service.title}
             className="w-full h-full object-cover"
             width={800}
