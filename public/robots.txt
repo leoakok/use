@@ -1,0 +1,11 @@
+# Allow all web crawlers
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: ${process.env.NEXT_PUBLIC_BASE_URL}/sitemap.xml
+
+# Disallow crawling of admin or private routes
+Disallow: /api/*
+Disallow: /_next/*
+Disallow: /admin/* 

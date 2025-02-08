@@ -17,7 +17,7 @@ export default function CompanyList({ companies }: CompanyListProps) {
           prefetch={true}
           key={company.id}
           href={company.slug ? `/portfolio/${company.slug}` : company.url}
-          target="_blank"
+          target={company.slug ? "_self" : "_blank"}
           rel="noopener noreferrer"
           className="group flex h-12"
         >
