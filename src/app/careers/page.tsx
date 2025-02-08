@@ -1,11 +1,21 @@
 import { Metadata } from "next";
+import { Suspense } from "react";
+import { getCareers } from "@/lib/airtable";
+import CareerList, { CareerSkeleton } from "./CareerList";
+import { EnvelopeIcon, CalendarIcon, ArrowRightIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 
 export const revalidate = 86400; // Revalidate every 24 hours
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = "Careers | Design Agency";
-  const description = "Join our team of designers and developers dedicated to creating meaningful digital experiences through minimalist design principles.";
+  const careers = await getCareers();
+  const openPositions = careers.length;
+  const types = [...new Set(careers.map((career) => career.type))];
+
+  const title = "Careers | Join Our Team";
+  const description = openPositions > 0
+    ? `Join our team! We have ${openPositions} open positions across ${types.join(", ")}. Help us create meaningful digital experiences through minimalist design.`
+    : "Join our team! Help us create meaningful digital experiences through minimalist design. Check our open positions or get in touch to discuss opportunities.";
 
   return {
     title,
@@ -31,179 +41,61 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const positions = [
-  {
-    id: 1,
-    title: "Senior Product Designer",
-    type: "Full-time",
-    location: "Remote",
-    description: "Lead design projects and mentor junior designers in creating meaningful digital experiences.",
-    requirements: [
-      "8+ years of product design experience",
-      "Strong portfolio demonstrating minimalist design principles",
-      "Experience with design systems and component libraries",
-      "Excellent communication and mentorship skills",
-    ],
-  },
-  {
-    id: 2,
-    title: "Frontend Developer",
-    type: "Full-time",
-    location: "Remote",
-    description: "Build modern web applications with a focus on performance and accessibility.",
-    requirements: [
-      "5+ years of frontend development experience",
-      "Expert knowledge of React and Next.js",
-      "Strong understanding of web performance and optimization",
-      "Experience with TypeScript and modern CSS",
-    ],
-  },
-  {
-    id: 3,
-    title: "Design Researcher",
-    type: "Full-time",
-    location: "Hybrid",
-    description: "Conduct user research to inform design decisions and validate solutions.",
-    requirements: [
-      "5+ years of UX research experience",
-      "Experience with both qualitative and quantitative research methods",
-      "Strong analytical and problem-solving skills",
-      "Excellent presentation and storytelling abilities",
-    ],
-  },
-];
-
-const benefits = [
-  {
-    title: "Work Environment",
-    items: [
-      "Remote-first culture",
-      "Flexible working hours",
-      "Latest equipment and tools",
-      "Regular team retreats",
-    ],
-  },
-  {
-    title: "Health & Wellness",
-    items: [
-      "Comprehensive health insurance",
-      "Mental health support",
-      "Fitness allowance",
-      "Ergonomic home office setup",
-    ],
-  },
-  {
-    title: "Growth",
-    items: [
-      "Professional development budget",
-      "Conference attendance",
-      "Mentorship program",
-      "Internal workshops",
-    ],
-  },
-];
+async function CareerListWrapper() {
+  const careers = await getCareers();
+  return <CareerList careers={careers} />;
+}
 
 export default function Careers() {
   return (
     <>
       <header className="mb-24">
-        <h1 className="text-3xl font-medium mb-6">Careers</h1>
+        <h1 className="text-3xl font-medium mb-6">Join Our Team</h1>
         <p className="text-dark-600 dark:text-gray-400 max-w-lg">
-          Join our team of designers and developers dedicated to creating meaningful 
-          digital experiences through minimalist design principles.
+          We&apos;re looking for passionate individuals who share our commitment to
+          creating meaningful digital experiences through minimalist design.
         </p>
       </header>
 
-      {/* Open Positions */}
       <section className="mb-32">
         <h2 className="text-2xl font-medium mb-16">Open Positions</h2>
-        <div className="overflow-hidden rounded-lg border border-dark-200 dark:border-gray-800">
-          <table className="w-full border-collapse text-left">
-            <thead>
-              <tr className="bg-dark-50 dark:bg-dark-100 border-b border-dark-200 dark:border-gray-800">
-                <th scope="col" className="py-4 px-4 sm:px-6 font-medium">
-                  Position
-                </th>
-                <th
-                  scope="col"
-                  className="py-4 px-4 sm:px-6 font-medium hidden sm:table-cell"
-                >
-                  Type
-                </th>
-                <th
-                  scope="col"
-                  className="py-4 px-4 sm:px-6 font-medium hidden sm:table-cell"
-                >
-                  Location
-                </th>
-                <th
-                  scope="col"
-                  className="py-4 px-4 sm:px-6 font-medium text-right"
-                >
-                  Actions
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-dark-200 dark:divide-dark-800">
-              {positions.map((position) => (
-                <tr key={position.id} className="hover:bg-dark-50 dark:hover:bg-dark-100 transition-colors">
-                  <td className="py-4 px-4 sm:px-6">
-                    <div className="font-medium">{position.title}</div>
-                    <div className="text-sm text-dark-500 dark:text-gray-400 mt-1 line-clamp-2">
-                      {position.description}
-                    </div>
-                    <div className="sm:hidden text-sm text-dark-500 dark:text-gray-400 mt-2 whitespace-nowrap">
-                      {position.type} • {position.location}
-                    </div>
-                  </td>
-                  <td className="py-4 px-4 sm:px-6 text-sm text-dark-500 dark:text-gray-400 hidden sm:table-cell whitespace-nowrap">
-                    {position.type}
-                  </td>
-                  <td className="py-4 px-4 sm:px-6 text-sm text-dark-500 dark:text-gray-400 hidden sm:table-cell">
-                    {position.location}
-                  </td>
-                  <td className="py-4 px-4 sm:px-6 text-right">
-                    <Link
-                      prefetch={true}
-                      href={`/careers/${position.id}/apply`}
-                      className="text-sm text-dark-900 dark:text-white hover:opacity-70 transition-opacity"
-                    >
-                      Apply
-                    </Link>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <Suspense fallback={<CareerSkeleton />}>
+          <CareerListWrapper />
+        </Suspense>
+      </section>
+
+      {/* Quick Contact */}
+      <section className="mb-32 p-8 rounded-lg bg-dark-50 dark:bg-dark-100 border border-dark-200 dark:border-gray-800">
+        <h2 className="text-2xl font-medium mb-6">Quick Contact</h2>
+        <p className="text-dark-600 dark:text-gray-400 mb-8">
+          Don&apos;t see a position that matches your skills? We&apos;re always interested in meeting talented individuals.
+        </p>
+        
+        <div className="flex flex-col sm:flex-row gap-8">
+          <a 
+            href="mailto:career@useefficiently.com"
+            className="inline-flex items-center gap-2 hover:opacity-70 transition-opacity"
+          >
+            <EnvelopeIcon className="w-5 h-5" />
+            <span>careers@useefficiently.com</span>
+          </a>
+          
+          <Link
+            prefetch={true}
+            href="/schedule-meeting/career"
+            className="inline-flex items-center gap-2 hover:opacity-70 transition-opacity"
+          >
+            <CalendarIcon className="w-5 h-5" />
+            <span>Schedule a 15-minute call</span>
+            <ArrowRightIcon className="w-4 h-4" />
+          </Link>
         </div>
       </section>
 
-      {/* Benefits */}
-      <section className="py-32 border-t border-dark-200 dark:border-gray-800">
-        <h2 className="text-2xl font-medium mb-16">Benefits</h2>
-        <div className="grid md:grid-cols-3 gap-16">
-          {benefits.map((category) => (
-            <div key={category.title}>
-              <h3 className="text-lg font-medium mb-6">{category.title}</h3>
-              <ul className="space-y-4">
-                {category.items.map((item, index) => (
-                  <li
-                    key={index}
-                    className="text-dark-600 dark:text-gray-400"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Values */}
-      <section className="py-32 border-t border-dark-200 dark:border-gray-800">
-        <h2 className="text-2xl font-medium mb-16">Our Values</h2>
-        <div className="grid md:grid-cols-3 gap-16">
+      {/* Values Section */}
+      <section className="mt-32 border-t border-dark-200 dark:border-gray-800 pt-16">
+        <h2 className="text-2xl font-medium mb-12">Our Values</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
           <div>
             <h3 className="text-lg font-medium mb-4">Less, but better</h3>
             <p className="text-dark-600 dark:text-gray-400">

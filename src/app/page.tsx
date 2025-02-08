@@ -53,7 +53,7 @@ export default async function Home() {
         <div className="flex flex-col gap-6">
           <div className="flex items-center gap-4">
             <Link
-              href="https://airtable.com/partners/directory"
+              href="http://ecosystem.airtable.com/consultants/useefficiently"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#FCF9FF] dark:bg-dark-100 border border-[#E9D5FF] dark:border-gray-800 rounded-lg group transition-colors hover:bg-[#F5EBFF] dark:hover:bg-dark-200"
@@ -79,9 +79,8 @@ export default async function Home() {
 
           <div className="flex flex-col sm:flex-row gap-4">
             <Link
-              href="https://cal.com/useefficiently/30min"
-              target="_blank"
-              rel="noopener noreferrer"
+              prefetch={true}
+              href="/schedule-meeting"
               className="inline-flex items-center gap-2 px-4 py-2 bg-dark-100 dark:bg-white text-white dark:text-gray-900 rounded-lg hover:bg-dark-200 dark:hover:bg-gray-100 transition-colors whitespace-nowrap"
             >
               <span>Book a free consultation</span>
@@ -133,7 +132,10 @@ export default async function Home() {
                 <article className="flex flex-col md:flex-row gap-6 items-start relative">
                   <div className="max-w-60 aspect-video rounded-lg overflow-hidden bg-dark-100 dark:bg-dark-100 flex-shrink-0">
                     <Image
-                      src={project.coverImage?.url}
+                      src={
+                        project.coverImage?.thumbnails?.large?.url ||
+                        project.coverImage?.url
+                      }
                       alt={project.title}
                       className="w-full h-full object-cover"
                       width={800}
@@ -200,7 +202,10 @@ export default async function Home() {
                   <div className="space-y-4">
                     <div className="aspect-square w-12 h-12 rounded-full overflow-hidden">
                       <Image
-                        src={testimonial.image?.url}
+                        src={
+                          testimonial.image?.thumbnails?.large?.url ||
+                          testimonial.image?.url
+                        }
                         alt={testimonial.author}
                         width={100}
                         height={100}
@@ -262,7 +267,10 @@ export default async function Home() {
                 <article className="flex flex-col md:flex-row gap-6 items-start relative">
                   <div className="max-w-60 aspect-video rounded-lg overflow-hidden bg-dark-100 dark:bg-dark-100 flex-shrink-0">
                     <Image
-                      src={post.coverImage?.url}
+                      src={
+                        post.coverImage?.thumbnails?.large?.url ||
+                        post.coverImage?.url
+                      }
                       alt={post.title}
                       className="w-full h-full object-cover"
                       width={800}
@@ -276,9 +284,13 @@ export default async function Home() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-baseline gap-4 mb-2 text-sm text-dark-500 dark:text-gray-400">
                       <span>{post.category}</span>
-                      <span className="text-dark-300 dark:text-gray-700">•</span>
+                      <span className="text-dark-300 dark:text-gray-700">
+                        •
+                      </span>
                       <span>{post.readTime}</span>
-                      <span className="text-dark-300 dark:text-gray-700">•</span>
+                      <span className="text-dark-300 dark:text-gray-700">
+                        •
+                      </span>
                       <span>{post.date}</span>
                     </div>
                     <h2 className="text-lg font-medium mb-2">{post.title}</h2>

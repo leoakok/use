@@ -34,7 +34,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       type: "website",
       images: [
         {
-          url: service.coverImage?.url,
+          url: service.coverImage?.thumbnails?.large?.url || service.coverImage?.url,
           width: 1200,
           height: 630,
           alt: service.title,
@@ -45,7 +45,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       card: "summary_large_image",
       title: `${service.title} | Services`,
       description: service.description,
-      images: [service.coverImage?.url],
+      images: [service.coverImage?.thumbnails?.large?.url || service.coverImage?.url],
     },
   };
 }
@@ -75,7 +75,7 @@ export default async function ServicePage(props: Props) {
         <div className="space-y-6">
           <div className="w-16 h-16 rounded-lg overflow-hidden bg-dark-100 dark:bg-dark-100">
             <Image
-              src={service.icon?.url}
+              src={service.icon?.thumbnails?.large?.url || service.icon?.url}
               alt={service.title}
               className="w-full h-full object-cover"
               width={64}
@@ -95,7 +95,7 @@ export default async function ServicePage(props: Props) {
 
         <div className="aspect-[4/3] rounded-lg overflow-hidden">
           <Image
-            src={service.coverImage?.url}
+            src={service.coverImage?.thumbnails?.large?.url || service.coverImage?.url}
             alt={service.title}
             className="w-full h-full object-cover"
             width={800}

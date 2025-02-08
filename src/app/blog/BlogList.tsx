@@ -92,7 +92,7 @@ export default function BlogList({ posts }: BlogListProps) {
                 className={`px-3 py-1 text-sm rounded-lg transition-colors ${
                   selectedTag === tag
                     ? "bg-dark-100 text-white dark:bg-white dark:text-gray-900"
-                    : "text-dark-600 dark:text-gray-400 hover:bg-dark-100 dark:hover:bg-dark-800"
+                    : "text-dark-600 dark:text-gray-400 hover:bg-dark-100 hover:text-white dark:hover:bg-dark-800 dark:hover:text-dark-100"
                 }`}
               >
                 {tag}
@@ -100,18 +100,18 @@ export default function BlogList({ posts }: BlogListProps) {
             ))}
           </div>
 
-          <div className="divide-y divide-dark-200 dark:divide-dark-800">
+          <div className="space-y-12">
             {filteredPosts.map((post, index) => (
               <Link
                 prefetch={true}
                 key={post.id}
                 href={`/blog/${post.slug}`}
-                className="group block py-12 first:pt-0 last:pb-0"
+                className="group block"
               >
                 <article className="flex flex-col md:flex-row gap-6 items-start relative">
                   <div className="max-w-60 aspect-video rounded-lg overflow-hidden bg-dark-100 dark:bg-dark-100 flex-shrink-0">
                     <Image
-                      src={post.coverImage?.url}
+                      src={post.coverImage?.thumbnails?.large?.url || post.coverImage?.url}
                       alt={post.title}
                       className="w-full h-full object-cover"
                       width={800}

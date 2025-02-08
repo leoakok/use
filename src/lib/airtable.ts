@@ -93,6 +93,38 @@ export interface Service {
   order: number;
 }
 
+// New interfaces for additional content
+export interface SiteConfig {
+  id: string;
+  siteName: string;
+  siteDescription: string;
+  contactEmail: string;
+  socialLinks: {
+    twitter?: string;
+    linkedin?: string;
+    github?: string;
+  };
+  heroTitle: string;
+  heroDescription: string;
+}
+
+export interface Navigation {
+  id: string;
+  label: string;
+  path: string;
+  order: number;
+  parentId?: string;
+}
+
+export interface Career {
+  id: string;
+  title: string;
+  description: string;
+  type: string;
+  location: string;
+  formUrl: string;
+}
+
 // Fetch functions
 export async function getProjects(): Promise<Project[]> {
   const records = await base("Projects").select().all();
@@ -580,4 +612,58 @@ export async function getServiceBySlugFromAirtable(
     console.error("Error fetching service from Airtable:", error);
     return null;
   }
+}
+
+// New fetch functions
+export async function getSiteConfig(): Promise<SiteConfig | null> {
+  const records = await base("Site Config").select().all();
+  if (!records.length) return null;
+
+  const record = records[0];
+  return {
+    id: record.id,
+    siteName: record.get("Site Name") as string,
+    siteDescription: record.get("Site Description") as string,
+    contactEmail: record.get("Contact Email") as string,
+    socialLinks: {
+      twitter: record.get("Twitter") as string,
+      linkedin: record.get("LinkedIn") as string,
+      github: record.get("GitHub") as string,
+    },
+    heroTitle: record.get("Hero Title") as string,
+    heroDescription: record.get("Hero Description") as string,
+  };
+}
+
+export async function getNavigation(): Promise<Navigation[]> {
+  const records = await base("Navigation")
+    .select({
+      sort: [{ field: "Order", direction: "asc" }],
+    })
+    .all();
+
+  return records.map((record) => ({
+    id: record.id,
+    label: record.get("Label") as string,
+    path: record.get("Path") as string,
+    order: record.get("Order") as number,
+    parentId: record.get("Parent") as string,
+  }));
+}
+
+export async function getCareers(): Promise<Career[]> {
+  const records = await base("Careers")
+    .select({
+      sort: [{ field: "Order", direction: "asc" }],
+    })
+    .all();
+
+  return records.map((record) => ({
+    id: record.id,
+    title: record.get("Title") as string,
+    description: record.get("Description") as string,
+    type: record.get("Type") as string,
+    location: record.get("Location") as string,
+    formUrl: record.get("Form URL") as string,
+  }));
 }

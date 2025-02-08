@@ -34,7 +34,7 @@ export default function TeamList({ team }: TeamListProps) {
         <article key={member.id} className="group space-y-6">
           <div className="aspect-[4/3] rounded-lg overflow-hidden">
             <Image
-              src={member.photo?.url}
+              src={member.photo?.thumbnails?.large?.url || member.photo?.url}
               alt={member.name}
               className="w-full h-full object-cover"
               width={800}

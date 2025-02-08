@@ -5,63 +5,21 @@ import {
   getBlogPostBySlugFromAirtable,
   getProjectsFromAirtable,
   getProjectBySlugFromAirtable,
+  getProjects,
+  getBlogPosts,
+  getSiteConfig,
+  getNavigation,
+  type Project,
+  type BlogPost,
+  type TeamMember,
+  type SiteConfig,
+  type Navigation,
 } from "./airtable";
 import Airtable from "airtable";
 import { SiAirtable } from "react-icons/si";
 import { IconType } from "react-icons";
 
 // Types
-export interface TeamMember {
-  id: string;
-  name: string;
-  role: string;
-  bio: string;
-  photo: Airtable.Attachment;
-  order: number;
-}
-
-export interface Project {
-  id: string;
-  title: string;
-  slug: string;
-  description: string;
-  coverImage: Airtable.Attachment;
-  category: string;
-  year?: string;
-  client?: string;
-  challenge?: string;
-  solution?: string;
-  outcome?: string;
-  services: string[];
-  images?: (string | Airtable.Attachment)[];
-  testimonial?: {
-    quote: string;
-    author: string;
-    role: string;
-    image: Airtable.Attachment;
-  };
-  featured: boolean;
-  order: number;
-}
-
-export interface BlogPost {
-  id: string;
-  title: string;
-  slug: string;
-  description: string;
-  content: string;
-  coverImage: Airtable.Attachment;
-  category: string;
-  date: string;
-  author: {
-    name: string;
-    role: string;
-    image: Airtable.Attachment;
-  };
-  readTime: string;
-  featured: boolean;
-}
-
 export interface Testimonial {
   id: string;
   quote: string;
@@ -97,7 +55,22 @@ export const badges: Badge[] = [
   },
 ];
 
-// Data fetching functions (to be replaced with Airtable functions)
+// Re-export types
+export type {
+  Project,
+  BlogPost,
+  TeamMember,
+  SiteConfig,
+  Navigation,
+};
+
+// Centralized data fetching with caching
+let projectsCache: Project[] | null = null;
+let blogPostsCache: BlogPost[] | null = null;
+let teamCache: TeamMember[] | null = null;
+let siteConfigCache: SiteConfig | null = null;
+let navigationCache: Navigation[] | null = null;
+
 export async function getTeam(): Promise<TeamMember[]> {
   try {
     const airtableTeam = await getTeamFromAirtable();
@@ -117,20 +90,10 @@ export async function getTeam(): Promise<TeamMember[]> {
 }
 
 export async function getAllProjects(): Promise<Project[]> {
-  try {
-    const airtableProjects = await getProjectsFromAirtable();
-    if (airtableProjects) {
-      return airtableProjects;
-    }
-  } catch (error) {
-    console.error(
-      "Error fetching projects from Airtable, using fallback data:",
-      error
-    );
+  if (!projectsCache) {
+    projectsCache = await getProjects();
   }
-
-  // Fallback to static data if Airtable fetch fails
-  return [];
+  return projectsCache;
 }
 
 export async function getFeaturedProjects(): Promise<Project[]> {
@@ -168,20 +131,10 @@ export async function getProjectBySlug(slug: string): Promise<Project | null> {
 }
 
 export async function getAllBlogPosts(): Promise<BlogPost[]> {
-  try {
-    const airtablePosts = await getBlogPostsFromAirtable();
-    if (airtablePosts.length > 0) {
-      return airtablePosts;
-    }
-  } catch (error) {
-    console.error(
-      "Error fetching blog posts from Airtable, using fallback data:",
-      error
-    );
+  if (!blogPostsCache) {
+    blogPostsCache = await getBlogPosts();
   }
-
-  // Fallback to static data if Airtable fetch fails
-  return [];
+  return blogPostsCache;
 }
 
 export async function getBlogPostBySlug(
@@ -243,4 +196,45 @@ export async function getFeaturedBlogPosts(): Promise<BlogPost[]> {
 
   // Fallback to static data if Airtable fetch fails
   return [];
+}
+
+export async function getTeamMembers(): Promise<TeamMember[]> {
+  if (!teamCache) {
+    teamCache = await getTeam();
+  }
+  return teamCache;
+}
+
+export async function getSiteConfiguration(): Promise<SiteConfig | null> {
+  if (!siteConfigCache) {
+    siteConfigCache = await getSiteConfig();
+  }
+  return siteConfigCache;
+}
+
+export async function getNavigationItems(): Promise<Navigation[]> {
+  if (!navigationCache) {
+    navigationCache = await getNavigation();
+  }
+  return navigationCache;
+}
+
+// Single item fetchers (no caching needed)
+export async function getProjectBySlugWithCache(slug: string): Promise<Project | null> {
+  const projects = await getAllProjects();
+  return projects.find((p) => p.slug === slug) || getProjectBySlug(slug);
+}
+
+export async function getBlogPostBySlugWithCache(slug: string): Promise<BlogPost | null> {
+  const posts = await getAllBlogPosts();
+  return posts.find((p) => p.slug === slug) || getBlogPostBySlug(slug);
+}
+
+// Cache invalidation (use when needed)
+export function invalidateCache() {
+  projectsCache = null;
+  blogPostsCache = null;
+  teamCache = null;
+  siteConfigCache = null;
+  navigationCache = null;
 }

@@ -1,12 +1,40 @@
 import { Metadata } from "next";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
+import { CalendarEmbed } from "./CalendarEmbed";
 
 export const revalidate = 86400; // Revalidate every 24 hours
 
+interface EventType {
+  id: number;
+  title: string;
+  slug: string;
+  length: number;
+  description: string;
+}
+
+async function getEventTypes(): Promise<EventType[]> {
+  try {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/event-types`, {
+      next: { revalidate: 3600 }, // Cache for 1 hour
+    });
+    
+    if (!response.ok) {
+      throw new Error('Failed to fetch event types');
+    }
+
+    const data = await response.json();
+    return data.event_types || [];
+  } catch (error) {
+    console.error('Error fetching event types:', error);
+    return [];
+  }
+}
+
 export async function generateMetadata(): Promise<Metadata> {
   const title = "Schedule a Meeting | Design Agency";
-  const description = "Book a consultation or meeting with our team. We&apos;ll help you bring your vision to life through minimalist design and efficient development.";
+  const description =
+    "Book a consultation or meeting with our team. We&apos;ll help you bring your vision to life through minimalist design and efficient development.";
 
   return {
     title,
@@ -32,10 +60,13 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function ScheduleMeeting() {
+export default async function ScheduleMeeting() {
+  const eventTypes = await getEventTypes();
+  const defaultEventType = eventTypes[0]?.slug || 'useefficiently/30min';
+
   return (
     <>
-      <div className="grid md:grid-cols-[2fr,3fr] gap-16 items-center">
+      <div className="grid md:grid-cols-[2fr,3fr] gap-16 items-start">
         <div>
           <header className="mb-12">
             <h1 className="text-3xl font-medium mb-6">Let&apos;s Work Together</h1>
@@ -44,6 +75,28 @@ export default function ScheduleMeeting() {
               and explore how we can help bring your vision to life.
             </p>
           </header>
+
+          {eventTypes.length > 0 && (
+            <div className="mb-12">
+              <h2 className="text-xl font-medium mb-4">Available Meeting Types</h2>
+              <div className="space-y-4">
+                {eventTypes.map((eventType) => (
+                  <div
+                    key={eventType.id}
+                    className="p-4 rounded-lg border border-dark-200 dark:border-gray-800"
+                  >
+                    <h3 className="font-medium mb-1">{eventType.title}</h3>
+                    <p className="text-sm text-dark-600 dark:text-gray-400 mb-2">
+                      {eventType.description}
+                    </p>
+                    <p className="text-sm text-dark-500">
+                      Duration: {eventType.length} minutes
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="space-y-8">
             <div className="flex items-center gap-4">
@@ -88,11 +141,8 @@ export default function ScheduleMeeting() {
               </div>
             </div>
           </div>
-        </div>
 
-        <div className="bg-dark-50 dark:bg-dark-100 rounded-lg p-8 space-y-8">
-          <div>
-            <h2 className="text-xl font-medium mb-4">Contact Methods</h2>
+          <div className="mt-12 pt-8 border-t border-dark-200 dark:border-gray-800">
             <div className="space-y-4">
               <div>
                 <p className="text-sm text-dark-500 dark:text-gray-400 mb-1">Email</p>
@@ -107,19 +157,24 @@ export default function ScheduleMeeting() {
                 <p className="font-medium">San Francisco, CA</p>
               </div>
             </div>
-          </div>
 
-          <div className="border-t border-dark-200 dark:border-gray-800 pt-8">
-            <Link
-              href="/contact"
-              className="button w-full justify-center"
-            >
-              <span>Send Message</span>
-              <ArrowRightIcon className="w-4 h-4 ml-2" />
-            </Link>
+            <div className="mt-8">
+              <Link
+                prefetch={true}
+                href="/contact"
+                className="button w-full justify-center"
+              >
+                <span>Send Message</span>
+                <ArrowRightIcon className="w-4 h-4 ml-2" />
+              </Link>
+            </div>
           </div>
+        </div>
+
+        <div className="sticky top-32">
+          <CalendarEmbed eventTypeSlug={defaultEventType} />
         </div>
       </div>
     </>
   );
-} 
+}

@@ -21,7 +21,7 @@ export default function MeetingPage() {
         </p>
       </header>
 
-      <div className="relative min-h-[700px] rounded-lg border border-dark-200 dark:border-gray-800 overflow-hidden">
+      <div className="relative rounded-lg border border-dark-200 dark:border-gray-800 overflow-hidden">
         <Cal
           calLink={`useefficiently/${slug}`}
           style={{ width: '100%', height: '100%', overflow: 'hidden' }}

@@ -162,7 +162,7 @@ export function Navbar() {
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm border-b border-dark-200 dark:border-gray-800">
         <div className="sm:container mx-auto px-4 sm:px-8">
           <div className="h-16 flex items-center justify-between max-w-4xl mx-auto">
             <Link prefetch={true} href="/" className="text-lg font-medium">

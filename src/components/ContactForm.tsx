@@ -1,25 +1,39 @@
 "use client";
 
-import { useState } from "react";
+import { useContactForm } from "@/hooks/useContactForm";
+import { CheckCircleIcon } from "@heroicons/react/24/outline";
 
+/* interface ContactFormData {
+  name: string;
+  email: string;
+  companyName: string;
+  companyWebsite: string;
+  message: string;
+}
+ */
 export function ContactForm() {
-  const [formState, setFormState] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Handle form submission
-    console.log(formState);
-  };
+  const { formState, setFormState, isSubmitting, error, success, handleSubmit } = useContactForm();
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-8 bg-dark-50 dark:bg-dark-100 rounded-lg p-8"
+      className="space-y-8 rounded-lg"
     >
+      {error && (
+        <div className="p-4 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-lg text-sm border border-red-200 dark:border-red-800">
+          {error}
+        </div>
+      )}
+
+      {success && (
+        <div className="p-4 bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 rounded-lg border border-green-200 dark:border-green-800">
+          <div className="flex items-center gap-2">
+            <CheckCircleIcon className="w-5 h-5 flex-shrink-0" />
+            <p className="text-sm">{success}</p>
+          </div>
+        </div>
+      )}
+      
       <div className="space-y-6">
         <div>
           <label
@@ -36,8 +50,9 @@ export function ContactForm() {
             className="input"
             value={formState.name}
             onChange={(e) =>
-              setFormState({ ...formState, name: e.target.value })
+              setFormState((prev) => ({ ...prev, name: e.target.value }))
             }
+            disabled={isSubmitting}
           />
         </div>
 
@@ -56,8 +71,50 @@ export function ContactForm() {
             className="input"
             value={formState.email}
             onChange={(e) =>
-              setFormState({ ...formState, email: e.target.value })
+              setFormState((prev) => ({ ...prev, email: e.target.value }))
             }
+            disabled={isSubmitting}
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor="companyName"
+            className="block text-sm font-medium text-dark-700 dark:text-gray-400 mb-2"
+          >
+            Company Name
+          </label>
+          <input
+            type="text"
+            id="companyName"
+            name="companyName"
+            className="input"
+            value={formState.companyName}
+            onChange={(e) =>
+              setFormState((prev) => ({ ...prev, companyName: e.target.value }))
+            }
+            disabled={isSubmitting}
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor="companyWebsite"
+            className="block text-sm font-medium text-dark-700 dark:text-gray-400 mb-2"
+          >
+            Company Website
+          </label>
+          <input
+            type="url"
+            id="companyWebsite"
+            name="companyWebsite"
+            className="input"
+            placeholder="https://"
+            value={formState.companyWebsite}
+            onChange={(e) =>
+              setFormState((prev) => ({ ...prev, companyWebsite: e.target.value }))
+            }
+            disabled={isSubmitting}
           />
         </div>
 
@@ -76,14 +133,19 @@ export function ContactForm() {
             className="input resize-none"
             value={formState.message}
             onChange={(e) =>
-              setFormState({ ...formState, message: e.target.value })
+              setFormState((prev) => ({ ...prev, message: e.target.value }))
             }
+            disabled={isSubmitting}
           />
         </div>
       </div>
 
-      <button type="submit" className="button w-full">
-        Send Message
+      <button
+        type="submit"
+        className="button w-full disabled:opacity-50 disabled:cursor-not-allowed"
+        disabled={isSubmitting}
+      >
+        {isSubmitting ? "Sending..." : "Send Message"}
       </button>
     </form>
   );

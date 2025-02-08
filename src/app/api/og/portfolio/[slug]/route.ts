@@ -17,9 +17,7 @@ export async function GET(req: NextRequest, props: Props) {
   }
 
   const imageUrl =
-    typeof project.coverImage === "string"
-      ? project.coverImage
-      : project.coverImage?.thumbnails?.full?.url || project.coverImage?.url;
+    project.coverImage?.thumbnails?.large?.url || project.coverImage?.url;
 
   try {
     const response = await fetch(imageUrl);

@@ -28,7 +28,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
   // Get the actual cover image URL
   const imageUrl =
-    project.coverImage?.thumbnails?.full?.url || project.coverImage?.url;
+    project.coverImage?.thumbnails?.large?.url || project.coverImage?.url;
 
   return {
     title: `${project.title} | Design Portfolio`,
@@ -121,7 +121,10 @@ export default async function ProjectPage(props: Props) {
 
         <div className="aspect-[4/3] rounded-lg overflow-hidden">
           <Image
-            src={project.coverImage?.url}
+            src={
+              project.coverImage?.thumbnails?.large?.url ||
+              project.coverImage?.url
+            }
             alt={project.title}
             className="w-full h-full object-cover"
             width={800}
@@ -187,7 +190,10 @@ export default async function ProjectPage(props: Props) {
                 <div className="flex items-center space-x-4">
                   {project.testimonial.image && (
                     <Image
-                      src={project.testimonial.image?.url}
+                      src={
+                        project.testimonial.image?.thumbnails?.large?.url ||
+                        project.coverImage?.url
+                      }
                       alt={project.testimonial.author}
                       className="w-12 h-12 rounded-full"
                       width={48}
@@ -211,6 +217,25 @@ export default async function ProjectPage(props: Props) {
           </section>
         )}
       </div>
+      {/* Call to Action */}
+      <section className="border-t border-dark-200 dark:border-gray-800 pt-16">
+        <div className="grid md:grid-cols-[2fr,3fr] gap-16 items-center">
+          <div>
+            <h2 className="text-2xl font-medium mb-4">Start a Project</h2>
+            <p className="text-dark-600 dark:text-gray-400 mb-8">
+              Let&apos;s discuss how we can help you achieve your goals with our
+              services.
+            </p>
+            <Link
+              prefetch={true}
+              href="/contact"
+              className="button inline-flex"
+            >
+              Get in Touch
+            </Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

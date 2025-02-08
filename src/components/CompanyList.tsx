@@ -23,11 +23,11 @@ export default function CompanyList({ companies }: CompanyListProps) {
         >
           <div className="w-12 h-full relative flex-shrink-0">
             <Image
-              src={company.logo?.thumbnails?.full?.url || company.logo?.url}
+              src={company.logo?.thumbnails?.large?.url || company.logo?.url}
               alt={company.name}
               className="w-full h-full object-contain"
-              width={company.logo?.thumbnails?.full?.width || 800}
-              height={company.logo?.thumbnails?.full?.height || 600}
+              width={800}
+              height={600}
               loading="lazy"
             />
           </div>

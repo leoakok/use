@@ -28,19 +28,11 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
   // Get the actual cover image URL
   const imageUrl =
-    typeof post.coverImage === "string"
-      ? post.coverImage
-      : post.coverImage?.thumbnails?.full?.url || post.coverImage?.url;
+    post.coverImage?.thumbnails?.large?.url || post.coverImage?.url;
 
   // Get image dimensions
-  const imageWidth =
-    typeof post.coverImage === "string"
-      ? 1200
-      : post.coverImage?.thumbnails?.full?.width || 1200;
-  const imageHeight =
-    typeof post.coverImage === "string"
-      ? 630
-      : post.coverImage?.thumbnails?.full?.height || 630;
+  const imageWidth = 1200;
+  const imageHeight = 630;
 
   return {
     title: `${post.title} | Design Journal`,
@@ -94,7 +86,9 @@ export default async function BlogPostPage(props: Props) {
         <ShareButton
           title={post.title}
           description={post.description}
-          imageUrl={post.coverImage?.url}
+          imageUrl={
+            post.coverImage?.thumbnails?.large?.url || post.coverImage?.url
+          }
         />
       </div>
 
@@ -112,7 +106,10 @@ export default async function BlogPostPage(props: Props) {
         <div className="flex items-center space-x-4 mt-8">
           <div className="w-12 h-12 rounded-full overflow-hidden">
             <Image
-              src={post.author.image?.url}
+              src={
+                post.author.image?.thumbnails?.large?.url ||
+                post.author.image?.url
+              }
               alt={post.author.name}
               className="w-full h-full object-cover"
               width={48}
@@ -134,7 +131,7 @@ export default async function BlogPostPage(props: Props) {
       {/* Cover Image */}
       <div className="aspect-[21/9] rounded-lg overflow-hidden mb-16">
         <Image
-          src={post.coverImage?.url}
+          src={post.coverImage?.thumbnails?.large?.url || post.coverImage?.url}
           alt={post.title}
           className="w-full h-full object-cover"
           width={800}
@@ -147,6 +144,25 @@ export default async function BlogPostPage(props: Props) {
 
       {/* Post Content */}
       <BlogContent content={post.content} />
+      {/* Call to Action */}
+      <section className="border-t border-dark-200 dark:border-gray-800 pt-16">
+        <div className="grid md:grid-cols-[2fr,3fr] gap-16 items-center">
+          <div>
+            <h2 className="text-2xl font-medium mb-4">Start a Project</h2>
+            <p className="text-dark-600 dark:text-gray-400 mb-8">
+              Let&apos;s discuss how we can help you achieve your goals with our
+              services.
+            </p>
+            <Link
+              prefetch={true}
+              href="/contact"
+              className="button inline-flex"
+            >
+              Get in Touch
+            </Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

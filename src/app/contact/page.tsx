@@ -1,11 +1,14 @@
 import { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
+import { ArrowRightIcon, CalendarIcon } from "@heroicons/react/24/outline";
+import Link from "next/link";
 
 export const revalidate = 86400; // Revalidate every 24 hours
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = "Contact Us | Design Agency";
-  const description = "Let's discuss your project and explore how we can create something meaningful together. Get in touch with our team of designers and developers.";
+  const description =
+    "Let's discuss your project and explore how we can create something meaningful together. Get in touch with our team of designers and developers.";
 
   return {
     title,
@@ -29,57 +32,93 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       images: [`${process.env.NEXT_PUBLIC_BASE_URL}/images/og-contact.jpg`],
     },
-    keywords: ['contact', 'design agency', 'project inquiry', 'consultation'],
+    keywords: ["contact", "design agency", "project inquiry", "consultation"],
   };
 }
 
 const contactInfo = [
   {
     label: "Email",
-    value: "hello@agency.com",
-    color: "bg-accent-blue",
+    value: "hello@useefficiently.com",
   },
   {
     label: "Phone",
     value: "+1 (555) 123-4567",
-    color: "bg-accent-green",
   },
   {
     label: "Location",
-    value: "San Francisco, CA",
-    color: "bg-accent-purple",
+    value: "Toronto, ON",
   },
   {
     label: "Hours",
     value: "Mon-Fri, 9am-6pm PST",
-    color: "bg-accent-yellow",
+  },
+];
+
+const meetingTypes = [
+  {
+    slug: "discovery",
+    title: "Discovery Call",
+    description: "30-minute introductory call to discuss your project needs",
+    duration: "30 min",
+  },
+  {
+    slug: "consultation",
+    title: "Design Consultation",
+    description: "60-minute in-depth discussion about your design requirements",
+    duration: "60 min",
   },
 ];
 
 export default function Contact() {
   return (
     <>
-      <div className="grid md:grid-cols-[2fr,3fr] gap-16">
+      <div className="grid md:grid-cols-2 gap-16">
         {/* Contact Info */}
         <div className="space-y-16">
           <div>
             <h1 className="text-3xl font-medium mb-6">Contact</h1>
             <p className="text-dark-600 dark:text-gray-400">
-              Let&apos;s discuss your project and explore how we can create something
-              meaningful together.
+              Let&apos;s discuss your project and explore how we can create
+              something meaningful together.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
             {contactInfo.map((info) => (
               <div key={info.label} className="space-y-2">
-                <div className={`${info.color} h-1 w-8`} />
                 <p className="text-sm text-dark-500 dark:text-gray-400">
                   {info.label}
                 </p>
                 <p className="font-medium">{info.value}</p>
               </div>
             ))}
+          </div>
+
+          {/* Meeting Scheduling Options */}
+          <div className="pt-8 border-t border-dark-200 dark:border-gray-800">
+            <h2 className="text-lg font-medium mb-6">Schedule a Meeting</h2>
+            <div className="space-y-4">
+              {meetingTypes.map((type) => (
+                <Link
+                  key={type.slug}
+                  href={`/schedule-meeting/${type.slug}`}
+                  className="group block p-4 rounded-lg border border-dark-200 dark:border-gray-800 hover:bg-dark-50 dark:hover:bg-dark-100 transition-colors"
+                >
+                  <div className="flex items-center justify-between mb-2">
+                    <h3 className="font-medium">{type.title}</h3>
+                    <div className="flex items-center gap-2 text-sm text-dark-500 dark:text-gray-400">
+                      <CalendarIcon className="w-4 h-4" />
+                      <span>{type.duration}</span>
+                      <ArrowRightIcon className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    </div>
+                  </div>
+                  <p className="text-sm text-dark-500 dark:text-gray-400">
+                    {type.description}
+                  </p>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
 

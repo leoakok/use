@@ -52,7 +52,7 @@ export default function ServicesList({ services }: ServicesListProps) {
                     <Image
                       src={
                         service.icon
-                          ? service.icon?.url
+                          ? service.icon?.thumbnails?.large?.url || service.icon?.url
                           : "https://placehold.co/64x64"
                       }
                       alt={service.title}
@@ -84,7 +84,7 @@ export default function ServicesList({ services }: ServicesListProps) {
                 <div className="aspect-[4/3] rounded-lg overflow-hidden bg-dark-100 dark:bg-dark-100">
                   {service.coverImage && (
                     <Image
-                      src={service.coverImage?.url}
+                      src={service.coverImage?.thumbnails?.large?.url || service.coverImage?.url}
                       alt={service.title}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       width={800}

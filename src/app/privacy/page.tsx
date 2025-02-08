@@ -147,7 +147,7 @@ export default function Privacy() {
             please contact us at:
           </p>
           <p>
-            Email: privacy@agency.com<br />
+            Email: privacy@useefficiently.com<br />
             Address: 123 Design Street, San Francisco, CA 94105<br />
             Phone: +1 (555) 123-4567
           </p>

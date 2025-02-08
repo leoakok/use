@@ -182,7 +182,7 @@ export default function Terms() {
             For questions about these terms, please contact us at:
           </p>
           <p>
-            Email: legal@agency.com<br />
+            Email: legal@useefficiently.com<br />
             Address: 123 Design Street, San Francisco, CA 94105<br />
             Phone: +1 (555) 123-4567
           </p>

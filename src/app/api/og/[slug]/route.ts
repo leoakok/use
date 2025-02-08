@@ -14,10 +14,7 @@ export async function GET(req: NextRequest, props: Props) {
     return new Response("Not Found", { status: 404 });
   }
 
-  const imageUrl =
-    typeof post.coverImage === "string"
-      ? post.coverImage
-      : post.coverImage?.thumbnails?.full?.url || post.coverImage?.url;
+  const imageUrl = post.coverImage?.thumbnails?.large?.url || post.coverImage?.url;
 
   try {
     const response = await fetch(imageUrl);
