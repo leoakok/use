@@ -1,11 +1,10 @@
 import fetch from 'node-fetch';
 
+// Note: Google has deprecated the sitemap ping functionality.
+// For Google, submit your sitemap through Google Search Console:
+// https://search.google.com/search-console
+
 const SEARCH_ENGINES = [
-  {
-    name: 'Google',
-    submitUrl: 'https://www.google.com/ping',
-    paramName: 'sitemap',
-  },
   {
     name: 'Bing',
     submitUrl: 'https://www.bing.com/ping',
@@ -65,6 +64,8 @@ async function submitSitemap(searchEngine: typeof SEARCH_ENGINES[0], sitemapUrl:
 
 async function submitAllSitemaps() {
   console.log('🚀 Starting sitemap submission...\n');
+  console.log('ℹ️  Note: Google sitemap ping is deprecated. Please submit your sitemap through Google Search Console.');
+  console.log('   https://search.google.com/search-console\n');
 
   const results: SubmissionResult[] = [];
 

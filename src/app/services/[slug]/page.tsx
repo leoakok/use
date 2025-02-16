@@ -6,6 +6,7 @@ import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import { Metadata } from "next";
 import { SchemaOrg } from "@/components/SchemaOrg";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import Section from "@/components/Section";
 
 export const revalidate = 86400;
 
@@ -181,24 +182,15 @@ export default async function ServicePage(props: Props) {
         </section>
 
         {/* Call to Action */}
-        <section className="border-t border-dark-200 dark:border-gray-800 pt-16">
-          <div className="grid md:grid-cols-[2fr,3fr] gap-16 items-center">
-            <div>
-              <h2 className="text-2xl font-medium mb-4">Start a Project</h2>
-              <p className="text-dark-600 dark:text-gray-400 mb-8">
-                Let&apos;s discuss how we can help you achieve your goals with
-                our {service.title.toLowerCase()} services.
-              </p>
-              <Link
-                prefetch={true}
-                href="/contact"
-                className="button inline-flex"
-              >
-                Get in Touch
-              </Link>
-            </div>
-          </div>
-        </section>
+        <Section
+          title="Start a Project"
+          description={`Let&apos;s discuss how we can help you achieve your goals with
+                our ${service.title.toLowerCase()} services.`}
+        >
+          <Link prefetch={true} href="/contact" className="button inline-flex">
+            Get in Touch
+          </Link>
+        </Section>
       </div>
     </>
   );

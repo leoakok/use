@@ -296,9 +296,6 @@ export async function getCompaniesFromAirtable(): Promise<Company[]> {
         sort: [{ field: "Order", direction: "asc" }],
       })
       .all();
-
-    console.log("Found records:", records.length);
-
     // Filter and map records to only include companies with logos
     return records
       .map((record) => {

@@ -30,7 +30,7 @@ const nextConfig: NextConfig = {
           },
           {
             key: "Strict-Transport-Security",
-            value: "max-age=31536000; includeSubDomains; preload",
+            value: "max-age=31536000; includeSubDomains",
           },
           {
             key: "X-Frame-Options",
@@ -39,36 +39,6 @@ const nextConfig: NextConfig = {
           {
             key: "X-Content-Type-Options",
             value: "nosniff",
-          },
-          {
-            key: "X-XSS-Protection",
-            value: "1; mode=block",
-          },
-          {
-            key: "Referrer-Policy",
-            value: "strict-origin-when-cross-origin",
-          },
-          {
-            key: "Permissions-Policy",
-            value:
-              "camera=(), microphone=(), geolocation=(), interest-cohort=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()",
-          },
-          {
-            key: "Content-Security-Policy",
-            value:
-              "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' *.google-analytics.com *.googletagmanager.com; style-src 'self' 'unsafe-inline' fonts.googleapis.com; img-src 'self' data: https: blob:; font-src 'self' fonts.gstatic.com; connect-src 'self' *.google-analytics.com *.doubleclick.net; frame-ancestors 'none';",
-          },
-          {
-            key: "Cross-Origin-Opener-Policy",
-            value: "same-origin",
-          },
-          {
-            key: "Cross-Origin-Resource-Policy",
-            value: "same-site",
-          },
-          {
-            key: "Cross-Origin-Embedder-Policy",
-            value: "require-corp",
           },
         ],
       },
@@ -122,6 +92,37 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  webpack: (config, { isServer }) => {
+    if (!isServer) {
+      config.resolve = {
+        ...config.resolve,
+        fallback: {
+          ...config.resolve.fallback,
+          punycode: false,
+          url: false,
+          querystring: false,
+          http: false,
+          https: false,
+          net: false,
+          tls: false
+        }
+      };
+    }
+
+    // Ignore punycode in node_modules
+    config.module = {
+      ...config.module,
+      rules: [
+        ...config.module.rules,
+        {
+          test: /node_modules\/punycode/,
+          use: 'null-loader'
+        }
+      ]
+    };
+
+    return config;
+  },
   reactStrictMode: true,
   typescript: {
     ignoreBuildErrors: false,
@@ -133,7 +134,6 @@ const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
   experimental: {
-    optimizeCss: true,
     scrollRestoration: true,
   },
   async redirects() {

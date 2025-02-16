@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { PageTransition } from "@/components/PageTransition";
 import { CookieConsent } from "@/components/CookieConsent";
 import { SchemaOrg } from "@/components/SchemaOrg";
+import { defaultViewport } from "@/lib/viewport";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -44,18 +45,6 @@ export const metadata: Metadata = {
     "Canadian design agency",
   ],
   referrer: "origin-when-cross-origin",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAFAFA" },
-    { media: "(prefers-color-scheme: dark)", color: "#121212" },
-  ],
-  colorScheme: "dark light",
-  viewport: {
-    width: "device-width",
-    initialScale: 1,
-    maximumScale: 5,
-    minimumScale: 1,
-    userScalable: true,
-  },
   creator: "UseEfficiently",
   publisher: "UseEfficiently",
   formatDetection: {
@@ -147,18 +136,7 @@ export const metadata: Metadata = {
   classification: "Business",
 } as const;
 
-export const viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAFAFA" },
-    { media: "(prefers-color-scheme: dark)", color: "#121212" },
-  ],
-  colorScheme: "dark light",
-  width: "device-width",
-  initialScale: 1,
-  maximumScale: 5,
-  minimumScale: 1,
-  userScalable: true,
-} as const;
+export const viewport = defaultViewport;
 
 const organizationSchema = {
   "@context": "https://schema.org",

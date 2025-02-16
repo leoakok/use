@@ -1,10 +1,8 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { BlogPost } from "@/lib/data";
-import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { useState, useEffect } from "react";
+import { Card } from "@/components/Card";
 
 interface BlogListProps {
   posts: BlogPost[];
@@ -79,7 +77,58 @@ export default function BlogList({ posts }: BlogListProps) {
     selectedTag === "All"
       ? posts
       : posts.filter((post) => post.category === selectedTag);
-
+  {
+    /* <div className="space-y-12">
+            {filteredPosts.map((post, index) => (
+              <Link
+                prefetch={true}
+                key={post.id}
+                href={`/blog/${post.slug}`}
+                className="group block"
+              >
+                <article className="flex flex-col md:flex-row gap-6 items-start relative">
+                  <div className="max-w-60 aspect-video rounded-lg overflow-hidden bg-dark-100 dark:bg-dark-100 flex-shrink-0">
+                    <Image
+                      src={
+                        post.coverImage?.thumbnails?.large?.url ||
+                        post.coverImage?.url
+                      }
+                      alt={post.title}
+                      className="w-full h-full object-cover"
+                      width={800}
+                      height={600}
+                      placeholder="blur"
+                      blurDataURL={post.coverImage?.thumbnails?.small?.url}
+                      priority={index < 2}
+                      loading={index < 2 ? "eager" : "lazy"}
+                    />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-baseline gap-4 mb-2 text-sm text-dark-500 dark:text-gray-400">
+                      <span>{post.category}</span>
+                      <span className="text-dark-300 dark:text-gray-700">
+                        •
+                      </span>
+                      <span>{post.readTime}</span>
+                      <span className="text-dark-300 dark:text-gray-700">
+                        •
+                      </span>
+                      <span>{post.date}</span>
+                    </div>
+                    <h2 className="text-lg font-medium mb-2">{post.title}</h2>
+                    <p className="text-dark-600 dark:text-gray-400 line-clamp-2">
+                      {post.description}
+                    </p>
+                  </div>
+                  <div className="right-0 bottom-0 flex items-center text-sm text-dark-500 dark:text-gray-400 md:opacity-0 md:group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                    <span className="mr-2">Read Post</span>
+                    <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1 flex-shrink-0" />
+                  </div>
+                </article>
+              </Link>
+            ))}
+          </div> */
+  }
   return (
     <>
       {filteredPosts.length > 0 ? (
@@ -99,48 +148,28 @@ export default function BlogList({ posts }: BlogListProps) {
               </button>
             ))}
           </div>
-
           <div className="space-y-12">
             {filteredPosts.map((post, index) => (
-              <Link
-                prefetch={true}
+              <Card
                 key={post.id}
-                href={`/blog/${post.slug}`}
+                id={index}
+                slug={post.slug}
+                title={post.title}
+                description={post.description}
+                image={post.coverImage}
+                imageWidth={800}
+                imageHeight={600}
+                link={`/blog/${post.slug}`}
+                linkText="Read Post"
+                titleClassName="text-lg font-medium"
+                descriptionClassName="text-dark-600 dark:text-gray-400 line-clamp-2"
+                articleClassName="flex flex-col md:flex-row gap-6 items-start relative"
+                imageClassName="max-w-60 aspect-video rounded-lg overflow-hidden bg-dark-100 dark:bg-dark-100 flex-shrink-0 object-cover"
+                details={[post.category, post.readTime, post.date]}
+                detailsClassName="flex items-baseline gap-4 mb-2 text-sm text-dark-500 dark:text-gray-400"
                 className="group block"
-              >
-                <article className="flex flex-col md:flex-row gap-6 items-start relative">
-                  <div className="max-w-60 aspect-video rounded-lg overflow-hidden bg-dark-100 dark:bg-dark-100 flex-shrink-0">
-                    <Image
-                      src={post.coverImage?.thumbnails?.large?.url || post.coverImage?.url}
-                      alt={post.title}
-                      className="w-full h-full object-cover"
-                      width={800}
-                      height={600}
-                      placeholder="blur"
-                      blurDataURL={post.coverImage?.thumbnails?.small?.url}
-                      priority={index < 2}
-                      loading={index < 2 ? "eager" : "lazy"}
-                    />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-baseline gap-4 mb-2 text-sm text-dark-500 dark:text-gray-400">
-                      <span>{post.category}</span>
-                      <span className="text-dark-300 dark:text-gray-700">•</span>
-                      <span>{post.readTime}</span>
-                      <span className="text-dark-300 dark:text-gray-700">•</span>
-                      <span>{post.date}</span>
-                    </div>
-                    <h2 className="text-lg font-medium mb-2">{post.title}</h2>
-                    <p className="text-dark-600 dark:text-gray-400 line-clamp-2">
-                      {post.description}
-                    </p>
-                  </div>
-                  <div className="right-0 bottom-0 flex items-center text-sm text-dark-500 dark:text-gray-400 md:opacity-0 md:group-hover:opacity-100 transition-opacity whitespace-nowrap">
-                    <span className="mr-2">Read Post</span>
-                    <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1 flex-shrink-0" />
-                  </div>
-                </article>
-              </Link>
+                contentClassName="flex-1 min-w-0"
+              />
             ))}
           </div>
         </div>

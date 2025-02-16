@@ -2,6 +2,8 @@ import { getAllBlogPosts } from "@/lib/data";
 import BlogList, { BlogSkeleton } from "./BlogList";
 import { Suspense } from "react";
 import { Metadata } from "next";
+import { Header } from "@/components/Header";
+
 export const revalidate = 86400; // Revalidate every 24 hours
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -79,14 +81,12 @@ export default async function Blog() {
 
   return (
     <>
-      <header className="mb-24">
-        <h1 className="text-3xl font-medium mb-6">Design Journal</h1>
-        <p className="text-dark-600 dark:text-gray-400 max-w-lg">
-          Exploring {categories.join(", ")} through the lens of minimalism and
-          functionality. Discover our insights on design, technology, and user
-          experience.
-        </p>
-      </header>
+      <Header
+        title="Design Journal"
+        description={`Exploring ${categories.join(
+          ", "
+        )} through the lens of minimalism and functionality. Discover our insights on design, technology, and user experience.`}
+      />
 
       <Suspense fallback={<BlogSkeleton />}>
         <BlogListWrapper />

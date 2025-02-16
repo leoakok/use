@@ -2,6 +2,8 @@ import { getServicesFromAirtable } from "@/lib/airtable";
 import { Metadata } from "next";
 import { Suspense } from "react";
 import ServicesList, { ServicesSkeleton } from "./ServicesList";
+import PageComponent from "@/components/PageComponent";
+import Section from "@/components/Section";
 
 export const revalidate = 86400; // Revalidate every 24 hours
 
@@ -41,23 +43,16 @@ async function ServicesListWrapper() {
 
 export default async function Services() {
   return (
-    <>
-      <header className="mb-24">
-        <h1 className="text-3xl font-medium mb-6">Services</h1>
-        <p className="text-dark-600 dark:text-gray-400 max-w-lg">
-          We believe in Dieter Rams&apos;s principle that good design is as little
-          design as possible. Our services focus on what truly matters for your
-          digital success.
-        </p>
-      </header>
-
+    <PageComponent
+      title="Services"
+      description="We believe in Dieter Rams's principle that good design is as little design as possible. Our services focus on what truly matters for your digital success."
+    >
       <Suspense fallback={<ServicesSkeleton />}>
         <ServicesListWrapper />
       </Suspense>
 
       {/* Principles Section */}
-      <section className="mt-32 border-t border-dark-200 dark:border-gray-800 pt-16">
-        <h2 className="text-2xl font-medium mb-12">Our Design Principles</h2>
+      <Section title="Our Design Principles">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
           <div>
             <h3 className="text-lg font-medium mb-4">Innovative</h3>
@@ -81,7 +76,7 @@ export default async function Services() {
             </p>
           </div>
         </div>
-      </section>
-    </>
+      </Section>
+    </PageComponent>
   );
 }

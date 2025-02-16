@@ -2,39 +2,38 @@ import { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
 import { ArrowRightIcon, CalendarIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
-
+/* import { defaultViewport } from '@/lib/viewport';
+ */
 export const revalidate = 86400; // Revalidate every 24 hours
 
-export async function generateMetadata(): Promise<Metadata> {
-  const title = "Contact Us | Design Agency";
-  const description =
-    "Let's discuss your project and explore how we can create something meaningful together. Get in touch with our team of designers and developers.";
-
-  return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      type: "website",
-      images: [
-        {
-          url: `${process.env.NEXT_PUBLIC_BASE_URL}/images/og-contact.jpg`,
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [`${process.env.NEXT_PUBLIC_BASE_URL}/images/og-contact.jpg`],
-    },
-    keywords: ["contact", "design agency", "project inquiry", "consultation"],
-  };
-}
+/* export const viewport = defaultViewport;
+ */
+export const metadata: Metadata = {
+  title: "Contact Us | Get in Touch",
+  description: "Have a project in mind? Get in touch with our team to discuss how we can help bring your vision to life.",
+  openGraph: {
+    title: "Contact Us | Design Agency",
+    description:
+      "Let's discuss your project and explore how we can create something meaningful together. Get in touch with our team of designers and developers.",
+    type: "website",
+    images: [
+      {
+        url: `${process.env.NEXT_PUBLIC_BASE_URL}/images/og-contact.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "Contact Us | Design Agency",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact Us | Design Agency",
+    description:
+      "Let's discuss your project and explore how we can create something meaningful together. Get in touch with our team of designers and developers.",
+    images: [`${process.env.NEXT_PUBLIC_BASE_URL}/images/og-contact.jpg`],
+  },
+  keywords: ["contact", "design agency", "project inquiry", "consultation"],
+} as const;
 
 const contactInfo = [
   {

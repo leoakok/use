@@ -8,7 +8,7 @@ import { ShareButton } from "./ShareButton";
 import { Metadata } from "next";
 import { SchemaOrg } from "@/components/SchemaOrg";
 import { Breadcrumb } from "@/components/Breadcrumb";
-
+import Section from "@/components/Section";
 // Set a longer revalidation time since we'll trigger manual updates
 export const revalidate = 86400; // 24 hours
 
@@ -75,28 +75,29 @@ export default async function BlogPostPage(props: Props) {
 
   // Generate article schema
   const articleSchema = {
-    '@type': 'Article' as const,
+    "@type": "Article" as const,
     headline: post.title,
     description: post.description,
     image: post.coverImage?.thumbnails?.large?.url || post.coverImage?.url,
     datePublished: post.date,
     author: {
-      '@type': 'Person',
+      "@type": "Person",
       name: post.author.name,
       jobTitle: post.author.role,
-      image: post.author.image?.thumbnails?.large?.url || post.author.image?.url,
+      image:
+        post.author.image?.thumbnails?.large?.url || post.author.image?.url,
     },
     publisher: {
-      '@type': 'Organization',
-      name: 'UseEfficiently',
+      "@type": "Organization",
+      name: "UseEfficiently",
       logo: {
-        '@type': 'ImageObject',
+        "@type": "ImageObject",
         url: `${process.env.NEXT_PUBLIC_BASE_URL}/images/logo.png`,
       },
     },
     mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': `${process.env.NEXT_PUBLIC_BASE_URL}/blog/${post.slug}`,
+      "@type": "WebPage",
+      "@id": `${process.env.NEXT_PUBLIC_BASE_URL}/blog/${post.slug}`,
     },
   };
 
@@ -176,24 +177,14 @@ export default async function BlogPostPage(props: Props) {
       {/* Post Content */}
       <BlogContent content={post.content} />
       {/* Call to Action */}
-      <section className="border-t border-dark-200 dark:border-gray-800 pt-16">
-        <div className="grid md:grid-cols-[2fr,3fr] gap-16 items-center">
-          <div>
-            <h2 className="text-2xl font-medium mb-4">Start a Project</h2>
-            <p className="text-dark-600 dark:text-gray-400 mb-8">
-              Let&apos;s discuss how we can help you achieve your goals with our
-              services.
-            </p>
-            <Link
-              prefetch={true}
-              href="/contact"
-              className="button inline-flex"
-            >
-              Get in Touch
-            </Link>
-          </div>
-        </div>
-      </section>
+      <Section
+        title="Start a Project"
+        description="Let's discuss how we can help you achieve your goals with our services."
+      >
+        <Link prefetch={true} href="/contact" className="button inline-flex">
+          Get in Touch
+        </Link>
+      </Section>
     </>
   );
 }
