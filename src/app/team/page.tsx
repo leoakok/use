@@ -4,7 +4,6 @@ import { Suspense } from "react";
 import { Metadata } from "next";
 import PageComponent from "@/components/PageComponent";
 import Section from "@/components/Section";
-export const revalidate = 86400; // Revalidate every 24 hours
 
 export async function generateMetadata(): Promise<Metadata> {
   const team = await getTeam();

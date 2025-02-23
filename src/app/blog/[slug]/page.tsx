@@ -6,11 +6,8 @@ import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import { BlogContent } from "./BlogContent";
 import { ShareButton } from "./ShareButton";
 import { Metadata } from "next";
-import { SchemaOrg } from "@/components/SchemaOrg";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import Section from "@/components/Section";
-// Set a longer revalidation time since we'll trigger manual updates
-export const revalidate = 86400; // 24 hours
 
 type Props = {
   params: Promise<{
@@ -30,7 +27,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
   // Get the actual cover image URL
   const imageUrl =
-    post.coverImage?.thumbnails?.large?.url || post.coverImage?.url;
+    post.coverImage[0]?.thumbnails?.large?.url || post.coverImage[0]?.url;
 
   // Get image dimensions
   const imageWidth = 1200;
@@ -73,37 +70,8 @@ export default async function BlogPostPage(props: Props) {
     notFound();
   }
 
-  // Generate article schema
-  const articleSchema = {
-    "@type": "Article" as const,
-    headline: post.title,
-    description: post.description,
-    image: post.coverImage?.thumbnails?.large?.url || post.coverImage?.url,
-    datePublished: post.date,
-    author: {
-      "@type": "Person",
-      name: post.author.name,
-      jobTitle: post.author.role,
-      image:
-        post.author.image?.thumbnails?.large?.url || post.author.image?.url,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "UseEfficiently",
-      logo: {
-        "@type": "ImageObject",
-        url: `${process.env.NEXT_PUBLIC_BASE_URL}/images/logo.png`,
-      },
-    },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": `${process.env.NEXT_PUBLIC_BASE_URL}/blog/${post.slug}`,
-    },
-  };
-
   return (
     <>
-      <SchemaOrg data={articleSchema} />
       <Breadcrumb />
       {/* Back Link */}
       <div className="flex justify-between items-center mb-16">
@@ -119,7 +87,8 @@ export default async function BlogPostPage(props: Props) {
           title={post.title}
           description={post.description}
           imageUrl={
-            post.coverImage?.thumbnails?.large?.url || post.coverImage?.url
+            post.coverImage[0]?.thumbnails?.large?.url ||
+            post.coverImage[0]?.url
           }
         />
       </div>
@@ -139,15 +108,15 @@ export default async function BlogPostPage(props: Props) {
           <div className="w-12 h-12 rounded-full overflow-hidden">
             <Image
               src={
-                post.author.image?.thumbnails?.large?.url ||
-                post.author.image?.url
+                post.author.image[0]?.thumbnails?.large?.url ||
+                post.author.image[0]?.url
               }
               alt={post.author.name}
               className="w-full h-full object-cover"
               width={48}
               height={48}
               placeholder="blur"
-              blurDataURL={post.author.image?.thumbnails?.small?.url}
+              blurDataURL={post.author.image[0]?.thumbnails?.small?.url}
               loading="lazy"
             />
           </div>
@@ -163,13 +132,16 @@ export default async function BlogPostPage(props: Props) {
       {/* Cover Image */}
       <div className="aspect-[21/9] rounded-lg overflow-hidden mb-16">
         <Image
-          src={post.coverImage?.thumbnails?.large?.url || post.coverImage?.url}
+          src={
+            post.coverImage[0]?.thumbnails?.large?.url ||
+            post.coverImage[0]?.url
+          }
           alt={post.title}
           className="w-full h-full object-cover"
           width={800}
           height={630}
           placeholder="blur"
-          blurDataURL={post.coverImage?.thumbnails?.small?.url}
+          blurDataURL={post.coverImage[0]?.thumbnails?.small?.url}
           loading="lazy"
         />
       </div>

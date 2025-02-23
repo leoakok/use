@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import Section from "@/components/Section";
-export const revalidate = 86400; // Revalidate every 24 hours
 
 export const metadata: Metadata = {
   title: "About Us | Digital Design Agency",

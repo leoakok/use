@@ -1,12 +1,11 @@
-import { getProjectsFromAirtable } from "@/lib/airtable";
+import { getProjects } from "@/lib/data";
 import PortfolioList, { PortfolioSkeleton } from "./PortfolioList";
 import { Suspense } from "react";
 import { Metadata } from "next";
 import PageComponent from "@/components/PageComponent";
-export const revalidate = 86400; // Revalidate every 24 hours
 
 export async function generateMetadata(): Promise<Metadata> {
-  const projects = await getProjectsFromAirtable();
+  const projects = await getProjects();
   if (!projects)
     return {
       title: "Design Portfolio | Minimalist Digital Experiences",
@@ -34,10 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
       images: [
         {
           // Use the featured project's image as the OG image if available
-          url: featuredProject?.coverImage
-            ? featuredProject.coverImage?.thumbnails?.large?.url ||
-              featuredProject.coverImage?.url
-            : `${process.env.NEXT_PUBLIC_BASE_URL}/images/og-portfolio.jpg`,
+          url: `${process.env.NEXT_PUBLIC_BASE_URL}/images/og-portfolio.jpg`,
           width: 1200,
           height: 630,
           alt: title,
@@ -48,18 +44,13 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title,
       description,
-      images: [
-        featuredProject?.coverImage
-          ? featuredProject?.coverImage?.thumbnails?.large?.url ||
-            featuredProject?.coverImage?.url
-          : `${process.env.NEXT_PUBLIC_BASE_URL}/images/og-portfolio.jpg`,
-      ],
+      images: `${process.env.NEXT_PUBLIC_BASE_URL}/images/og-portfolio.jpg`,
     },
   };
 }
 
 export default async function Portfolio() {
-  const projects = await getProjectsFromAirtable();
+  const projects = await getProjects();
   if (!projects) return null;
 
   const categories = [...new Set(projects.map((project) => project.category))];
@@ -81,7 +72,7 @@ export default async function Portfolio() {
 }
 
 async function PortfolioListWrapper() {
-  const projects = await getProjectsFromAirtable();
+  const projects = await getProjects();
   if (!projects) return null;
   return <PortfolioList projects={projects} />;
 }

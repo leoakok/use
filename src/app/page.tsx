@@ -1,17 +1,18 @@
 import Link from "next/link";
 import Image from "next/image";
 import {
-  getProjectsFromAirtable,
-  getBlogPostsFromAirtable,
-  getCompaniesFromAirtable,
-  getTestimonialsFromAirtable,
+  getProjects,
+  getBlogPosts,
+  getCompanies,
+  getTestimonials,
   getSiteConfig,
-} from "@/lib/airtable";
+} from "@/lib/data";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { Suspense } from "react";
 import CompanyList from "@/components/CompanyList";
-import { SiAirtable } from "react-icons/si";
-import { SchemaOrg } from '@/components/SchemaOrg';
+import { SiAirtable, SiLinkedin, SiX, SiInstagram } from "react-icons/si";
+import { Card } from "@/components/Card";
+import { FiLinkedin } from "react-icons/fi";
 
 function CompanySkeleton() {
   return (
@@ -35,82 +36,21 @@ function CompanySkeleton() {
 
 async function CompanyListWrapper() {
   //await new Promise((resolve) => setTimeout(resolve, 3000));
-  const companies = await getCompaniesFromAirtable();
+  const companies = await getCompanies();
   return <CompanyList companies={companies} />;
 }
 
-export const revalidate = 86400; // Revalidate every 24 hours
-
 export default async function Home() {
-  const projects = await getProjectsFromAirtable();
-  const posts = await getBlogPostsFromAirtable();
-  const testimonials = await getTestimonialsFromAirtable();
-  const siteConfig = await getSiteConfig();
+  const projects = await getProjects("Featured");
+  const posts = await getBlogPosts("Featured");
+  const testimonials = await getTestimonials();
+  //const siteConfig = await getSiteConfig();
 
-  if (!projects) return null;
-
-  // Generate local business schema
-  const socialLinks = [
-    siteConfig?.socialLinks?.twitter,
-    siteConfig?.socialLinks?.linkedin,
-    siteConfig?.socialLinks?.github,
-  ].filter((link): link is string => typeof link === 'string');
-
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://useefficiently.com';
-
-  const localBusinessSchema = {
-    '@type': 'LocalBusiness' as const,
-    name: siteConfig?.siteName || 'UseEfficiently',
-    description: siteConfig?.siteDescription || 'Digital Design & Development Agency',
-    url: baseUrl,
-    logo: {
-      '@type': 'ImageObject' as const,
-      url: `${baseUrl}/images/logo.png`,
-    },
-    image: {
-      '@type': 'ImageObject' as const,
-      url: `${baseUrl}/images/office.jpg`,
-    },
-    address: {
-      '@type': 'PostalAddress' as const,
-      streetAddress: '123 Design Street',
-      addressLocality: 'San Francisco',
-      addressRegion: 'CA',
-      postalCode: '94105',
-      addressCountry: 'US',
-    },
-    geo: {
-      '@type': 'GeoCoordinates' as const,
-      latitude: 37.7749,
-      longitude: -122.4194,
-    },
-    contactPoint: [
-      {
-        '@type': 'ContactPoint' as const,
-        telephone: '+1-415-555-0123',
-        contactType: 'customer service',
-        email: siteConfig?.contactEmail || 'contact@useefficiently.com',
-        areaServed: ['US', 'GB', 'CA'],
-        availableLanguage: ['English'],
-      },
-    ],
-    sameAs: socialLinks,
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification' as const,
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        opens: '09:00',
-        closes: '17:00',
-      },
-    ],
-    priceRange: '$$$',
-    currenciesAccepted: 'USD',
-    paymentAccepted: 'Cash, Credit Card',
-  };
+  const baseUrl =
+    process.env.NEXT_PUBLIC_BASE_URL;
 
   return (
     <>
-      <SchemaOrg data={localBusinessSchema} />
       {/* Hero Section */}
       <section className="mb-32">
         <div className="flex flex-col gap-6">
@@ -126,6 +66,22 @@ export default async function Home() {
                 Airtable Services Partner
               </span>
               <ArrowRightIcon className="w-4 h-4 text-[#7E22CE] dark:text-purple-300 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+            <Link
+              href="http://ecosystem.airtable.com/consultants/useefficiently"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 p-1.5 bg-[#F7F7F7] dark:bg-dark-100 border border-[#E8E8E8] dark:border-gray-800 rounded-lg group transition-colors hover:bg-[#E8E8E8] dark:hover:bg-dark-200"
+            >
+              <FiLinkedin className="w-5 h-5 text-black dark:text-white" />
+            </Link>
+            <Link
+              href="http://ecosystem.airtable.com/consultants/useefficiently"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 p-1.5 bg-[#F7F7F7] dark:bg-dark-100 border border-[#E8E8E8] dark:border-gray-800 rounded-lg group transition-colors hover:bg-[#E8E8E8] dark:hover:bg-dark-200"
+            >
+              <SiX className="w-5 h-5 text-black dark:text-white" />
             </Link>
           </div>
 
@@ -185,61 +141,24 @@ export default async function Home() {
             </Link>
           </div>
           <div className="space-y-12">
-            {projects.map((project) => (
-              <Link
-                prefetch={true}
+            {projects.map((project, index) => (
+              <Card
                 key={project.id}
-                href={`/portfolio/${project.slug}`}
-                className="group block"
-              >
-                <article className="flex flex-col md:flex-row gap-6 items-start relative">
-                  <div className="max-w-60 aspect-video rounded-lg overflow-hidden bg-dark-100 dark:bg-dark-100 flex-shrink-0">
-                    <Image
-                      src={
-                        project.coverImage?.thumbnails?.large?.url ||
-                        project.coverImage?.url
-                      }
-                      alt={project.title}
-                      className="w-full h-full object-cover"
-                      width={800}
-                      height={600}
-                      placeholder="blur"
-                      blurDataURL={project.coverImage?.thumbnails?.small?.url}
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <span className="text-sm text-dark-500 dark:text-gray-400">
-                      {project.category}
-                    </span>
-                    <div className="flex items-baseline gap-4 mb-2">
-                      <h2 className="text-lg font-medium">{project.title}</h2>
-                    </div>
-                    <p className="text-dark-600 dark:text-gray-400 line-clamp-2">
-                      {project.description}
-                    </p>
-                    {/* <div className="flex flex-wrap gap-2">
-                      {project.services.map((service) => (
-                        <span
-                          key={service}
-                          className="text-xs text-dark-500 dark:text-gray-400"
-                        >
-                          {service}
-                        </span>
-                      ))}
-                    </div> */}
-                  </div>
-
-                  {/* <div className="flex items-center text-sm text-dark-500 dark:text-gray-400 group-hover:text-dark-900 dark:group-hover:text-white transition-colors whitespace-nowrap">
-                      <span className="mr-2">View Project</span>
-                      <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                    </div> */}
-                  <div className="right-0 bottom-0 flex items-center text-sm text-dark-500 dark:text-gray-400 md:opacity-0 md:group-hover:opacity-100 transition-opacity whitespace-nowrap">
-                    <span className="mr-2">View Project</span>
-                    <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1 flex-shrink-0" />
-                  </div>
-                </article>
-              </Link>
+                index={index}
+                link={`/portfolio/${project.slug}`}
+                title={project.title}
+                description={project.description}
+                details={[project.category]}
+                detailsClassName="text-sm text-dark-500 dark:text-gray-400"
+                descriptionClassName="text-dark-600 dark:text-gray-400 line-clamp-2"
+                image={project.coverImage[0]}
+                imageWidth={800}
+                imageHeight={600}
+                linkText="View Project"
+                titleClassName="text-lg font-medium"
+                articleClassName="flex flex-col md:flex-row gap-6 items-start relative"
+                imageClassName="max-w-60 aspect-video rounded-lg overflow-hidden bg-dark-100 dark:bg-dark-100 flex-shrink-0 object-cover"
+              />
             ))}
           </div>
         </section>
@@ -253,28 +172,29 @@ export default async function Home() {
           </div>
           <div className="grid grid-cols-1 gap-16">
             {testimonials.map((testimonial) => (
-              <Link
-                prefetch={true}
-                key={testimonial.id}
-                href={
-                  testimonial.slug ? `/portfolio/${testimonial.slug}` : "/#"
-                }
-                className="group"
-              >
-                <article className="grid md:grid-cols-[1fr,2fr] gap-8 items-start">
+              <article className="group" key={testimonial.id}>
+                <Link
+                  prefetch={true}
+                  href={
+                    testimonial.slug ? `/portfolio/${testimonial.slug}` : "/#"
+                  }
+                  className="grid md:grid-cols-[1fr,2fr] gap-8 items-start"
+                >
                   <div className="space-y-4">
                     <div className="aspect-square w-12 h-12 rounded-full overflow-hidden">
                       <Image
                         src={
-                          testimonial.image?.thumbnails?.large?.url ||
-                          testimonial.image?.url
+                          testimonial.image[0]?.thumbnails?.large?.url ||
+                          testimonial.image[0]?.url
                         }
                         alt={testimonial.author}
                         width={100}
                         height={100}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         placeholder="blur"
-                        blurDataURL={testimonial.image?.thumbnails?.small?.url}
+                        blurDataURL={
+                          testimonial.image[0]?.thumbnails?.small?.url
+                        }
                         loading="lazy"
                       />
                     </div>
@@ -298,8 +218,8 @@ export default async function Home() {
                       <ArrowRightIcon className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
                     </div>
                   </div>
-                </article>
-              </Link>
+                </Link>
+              </article>
             ))}
           </div>
         </section>
@@ -321,52 +241,25 @@ export default async function Home() {
           </div>
           <div className="space-y-12">
             {posts.map((post, index) => (
-              <Link
-                prefetch={true}
+              <Card
                 key={post.id}
-                href={`/blog/${post.slug}`}
+                index={index}
+                title={post.title}
+                description={post.description}
+                image={post.coverImage[0]}
+                imageWidth={800}
+                imageHeight={600}
+                link={`/blog/${post.slug}`}
+                linkText="Read Post"
+                titleClassName="text-lg font-medium"
+                descriptionClassName="text-dark-600 dark:text-gray-400 line-clamp-2"
+                articleClassName="flex flex-col md:flex-row gap-6 items-start relative"
+                imageClassName="max-w-60 aspect-video rounded-lg overflow-hidden bg-dark-100 dark:bg-dark-100 flex-shrink-0 object-cover"
+                details={[post.category, post.readTime, post.date]}
+                detailsClassName="flex items-baseline gap-4 mb-2 text-sm text-dark-500 dark:text-gray-400"
                 className="group block"
-              >
-                <article className="flex flex-col md:flex-row gap-6 items-start relative">
-                  <div className="max-w-60 aspect-video rounded-lg overflow-hidden bg-dark-100 dark:bg-dark-100 flex-shrink-0">
-                    <Image
-                      src={
-                        post.coverImage?.thumbnails?.large?.url ||
-                        post.coverImage?.url
-                      }
-                      alt={post.title}
-                      className="w-full h-full object-cover"
-                      width={800}
-                      height={600}
-                      placeholder="blur"
-                      blurDataURL={post.coverImage?.thumbnails?.small?.url}
-                      priority={index < 2}
-                      loading={index < 2 ? "eager" : "lazy"}
-                    />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-baseline gap-4 mb-2 text-sm text-dark-500 dark:text-gray-400">
-                      <span>{post.category}</span>
-                      <span className="text-dark-300 dark:text-gray-700">
-                        •
-                      </span>
-                      <span>{post.readTime}</span>
-                      <span className="text-dark-300 dark:text-gray-700">
-                        •
-                      </span>
-                      <span>{post.date}</span>
-                    </div>
-                    <h2 className="text-lg font-medium mb-2">{post.title}</h2>
-                    <p className="text-dark-600 dark:text-gray-400 line-clamp-2">
-                      {post.description}
-                    </p>
-                  </div>
-                  <div className="right-0 bottom-0 flex items-center text-sm text-dark-500 dark:text-gray-400 md:opacity-0 md:group-hover:opacity-100 transition-opacity whitespace-nowrap">
-                    <span className="mr-2">Read Post</span>
-                    <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1 flex-shrink-0" />
-                  </div>
-                </article>
-              </Link>
+                contentClassName="flex-1 min-w-0"
+              />
             ))}
           </div>
         </section>

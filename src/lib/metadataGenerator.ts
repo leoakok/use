@@ -25,11 +25,11 @@ export function generateMetadata({
   alternates,
   keywords = [],
 }: GenerateMetadataOptions): Metadata {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://useefficiently.com";
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
   
   // Default image if none provided
   const defaultImage = {
-    url: `${baseUrl}/images/og-default.jpg`,
+    url: `${process.env.NEXT_PUBLIC_BASE_URL}/images/og-default.jpg`,
     width: 1200,
     height: 630,
     alt: title,
@@ -57,24 +57,6 @@ export function generateMetadata({
     },
     description,
     keywords: [...baseKeywords, ...keywords],
-    robots: {
-      index: !noindex,
-      follow: !noindex,
-      googleBot: {
-        index: !noindex,
-        follow: !noindex,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      },
-    },
-    alternates: {
-      canonical: alternates?.canonical || baseUrl,
-      languages: alternates?.languages || {
-        "en-US": "/en-us",
-        "en-GB": "/en-gb",
-      },
-    },
     openGraph: {
       type: "website",
       locale: "en_US",
@@ -103,13 +85,6 @@ export function generateMetadata({
           alt: ogImage.alt,
         },
       ],
-    },
-    verification: {
-      google: process.env.GOOGLE_SITE_VERIFICATION || "",
-      other: {
-        "msvalidate.01": process.env.BING_SITE_VERIFICATION || "",
-        "yandex-verification": process.env.YANDEX_SITE_VERIFICATION || "",
-      },
     },
   };
 } 

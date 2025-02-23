@@ -48,6 +48,7 @@ export function ContactForm() {
             name="name"
             required
             className="input"
+            placeholder="John Doe"
             value={formState.name}
             onChange={(e) =>
               setFormState((prev) => ({ ...prev, name: e.target.value }))
@@ -69,6 +70,7 @@ export function ContactForm() {
             name="email"
             required
             className="input"
+            placeholder="john.doe@example.com"
             value={formState.email}
             onChange={(e) =>
               setFormState((prev) => ({ ...prev, email: e.target.value }))
@@ -89,6 +91,7 @@ export function ContactForm() {
             id="companyName"
             name="companyName"
             className="input"
+            placeholder="Acme Corp"
             value={formState.companyName}
             onChange={(e) =>
               setFormState((prev) => ({ ...prev, companyName: e.target.value }))
@@ -131,6 +134,7 @@ export function ContactForm() {
             rows={6}
             required
             className="input resize-none"
+            placeholder="I need help with..."
             value={formState.message}
             onChange={(e) =>
               setFormState((prev) => ({ ...prev, message: e.target.value }))

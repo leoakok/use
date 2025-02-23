@@ -20,7 +20,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Revalidate the path
     revalidatePath(path);
 
     return NextResponse.json(

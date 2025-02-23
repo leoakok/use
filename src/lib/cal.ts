@@ -1,11 +1,4 @@
-export interface EventType {
-  id: number;
-  title: string;
-  slug: string;
-  length: number;
-  description: string;
-  hidden: boolean;
-}
+import { EventType } from "./types";
 
 export async function getEventTypes(): Promise<EventType[]> {
   try {
@@ -17,9 +10,7 @@ export async function getEventTypes(): Promise<EventType[]> {
           "Content-Type": "application/json",
           Authorization: `Bearer ${process.env.CALCOM_API_KEY}`,
         },
-        next: {
-          revalidate: 3600,
-        },
+
       }
     );
 

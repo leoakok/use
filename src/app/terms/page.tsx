@@ -1,6 +1,5 @@
 import { Metadata } from "next";
 import { Header } from "@/components/Header";
-export const revalidate = 86400; // Revalidate every 24 hours
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = "Terms of Service | Design Agency";

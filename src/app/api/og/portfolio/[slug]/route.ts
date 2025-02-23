@@ -1,4 +1,4 @@
-import { getProjectBySlugFromAirtable } from "@/lib/airtable";
+import { getProjectBySlug } from "@/lib/data";
 import { NextRequest } from "next/server";
 
 type Props = {
@@ -10,7 +10,7 @@ type Props = {
 export async function GET(req: NextRequest, props: Props) {
   const params = await props.params;
 
-  const project = await getProjectBySlugFromAirtable(params.slug);
+  const project = await getProjectBySlug(params.slug);
 
   if (!project) {
     return new Response("Not Found", { status: 404 });

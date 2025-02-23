@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Project } from "@/lib/airtable";
+import { Project } from "@/lib/types";
 import { Card } from "@/components/Card";
 
 interface PortfolioListProps {
@@ -58,7 +58,8 @@ export default function PortfolioList({ projects }: PortfolioListProps) {
     selectedTag === "All"
       ? projects
       : projects.filter((project) => project.services.includes(selectedTag));
-  {/* <div className="space-y-12">
+  {
+    /* <div className="space-y-12">
     {filteredProjects.map((project) => (
       <Link
         prefetch={true}
@@ -99,7 +100,8 @@ export default function PortfolioList({ projects }: PortfolioListProps) {
         </article>
       </Link>
     ))}
-  </div>; */}
+  </div>; */
+  }
   return (
     <>
       {filteredProjects.length > 0 ? (
@@ -124,14 +126,13 @@ export default function PortfolioList({ projects }: PortfolioListProps) {
             {filteredProjects.map((project, index) => (
               <Card
                 key={project.id}
-                id={index}
-                slug={project.slug}
+                index={index}
                 title={project.title}
                 description={project.description}
                 details={[project.category]}
                 detailsClassName="text-sm text-dark-500 dark:text-gray-400"
                 descriptionClassName="text-dark-600 dark:text-gray-400 line-clamp-2"
-                image={project.coverImage}
+                image={project.coverImage[0]}
                 imageWidth={800}
                 imageHeight={600}
                 link={`/portfolio/${project.slug}`}

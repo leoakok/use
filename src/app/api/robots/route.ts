@@ -35,19 +35,7 @@ Sitemap: ${baseUrl}/sitemap.xml
 Sitemap: ${baseUrl}/api/sitemap/blog
 Sitemap: ${baseUrl}/api/sitemap/portfolio
 Sitemap: ${baseUrl}/api/sitemap/services
-
-# Special rules for specific bots
-User-agent: GPTBot
-Disallow: /
-
-User-agent: ChatGPT-User
-Disallow: /
-
-User-agent: CCBot
-Disallow: /
-
-User-agent: anthropic-ai
-Disallow: /`.trim();
+`.trim();
 
   return new NextResponse(robotsTxt, {
     headers: {

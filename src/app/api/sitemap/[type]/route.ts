@@ -1,9 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import {
-  getProjectsFromAirtable,
-  getBlogPostsFromAirtable,
-  getServicesFromAirtable,
-} from "@/lib/airtable";
+import { getProjects, getBlogPosts, getServices } from "@/lib/data";
 
 type SitemapParams = {
   params: Promise<{
@@ -38,7 +34,7 @@ function generateSitemapXML(
 export async function GET(request: NextRequest, props: SitemapParams) {
   const params = await props.params;
   const baseUrl =
-    process.env.NEXT_PUBLIC_BASE_URL || "https://useefficiently.com";
+    process.env.NEXT_PUBLIC_BASE_URL;
   let urls: Array<{
     loc: string;
     lastmod?: string;
@@ -49,7 +45,7 @@ export async function GET(request: NextRequest, props: SitemapParams) {
   try {
     switch (params.type) {
       case "blog":
-        const posts = await getBlogPostsFromAirtable();
+        const posts = await getBlogPosts("All");
         if (posts) {
           urls = posts.map((post) => ({
             loc: `${baseUrl}/blog/${post.slug}`,
@@ -61,7 +57,7 @@ export async function GET(request: NextRequest, props: SitemapParams) {
         break;
 
       case "portfolio":
-        const projects = await getProjectsFromAirtable();
+        const projects = await getProjects("All");
         if (projects) {
           urls = projects.map((project) => ({
             loc: `${baseUrl}/portfolio/${project.slug}`,
@@ -72,7 +68,7 @@ export async function GET(request: NextRequest, props: SitemapParams) {
         break;
 
       case "services":
-        const services = await getServicesFromAirtable();
+        const services = await getServices("All");
         if (services) {
           urls = services.map((service) => ({
             loc: `${baseUrl}/services/${service.slug}`,

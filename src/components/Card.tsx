@@ -1,14 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
+import { Fragment } from "react";
+
 interface CardProps {
   children?: React.ReactNode;
   title?: string;
   description?: string;
-  link?: string;
+  link: string;
   linkText?: string;
-  id: number;
-  slug?: string;
   image?: {
     url: string;
     thumbnails?: {
@@ -22,6 +22,7 @@ interface CardProps {
   };
 
   className?: string;
+  index: number;
   articleClassName?: string;
   imageClassName?: string;
   contentClassName?: string;
@@ -40,9 +41,8 @@ export function Card({
   details,
   link,
   linkText,
-  id,
-  slug,
   image,
+  index,
   articleClassName = "",
   imageClassName = "",
   contentClassName = "",
@@ -56,12 +56,7 @@ export function Card({
   return (
     <>
       <article className="group">
-        <Link
-          prefetch={true}
-          key={id}
-          href={`/services/${slug}`}
-          className={`${className}`}
-        >
+        <Link prefetch={true} href={link || "#"} className={`${className}`}>
           <div className={`${articleClassName}`}>
             {image && (
               <Image
@@ -72,7 +67,7 @@ export function Card({
                 height={imageHeight}
                 placeholder="blur"
                 blurDataURL={image?.thumbnails?.small?.url}
-                priority={id < 2}
+                priority={index < 2}
               />
             )}
             {title && (
@@ -80,17 +75,17 @@ export function Card({
                 {details && (
                   <div className={`${detailsClassName}`}>
                     {details.map((detail, index) => (
-                      <>
-                        <span key={`${detail}-${index}`}>{detail}</span>
+                      <Fragment key={`${detail}-${index}`}>
+                        <span>{detail}</span>
                         {index < details.length - 1 && (
                           <span
-                            key={`${detail}-${index + 1}`}
+                            key={`separator-${index}`}
                             className="text-dark-300 dark:text-gray-700"
                           >
                             •
                           </span>
                         )}
-                      </>
+                      </Fragment>
                     ))}
                   </div>
                 )}

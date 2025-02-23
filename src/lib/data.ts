@@ -1,240 +1,223 @@
-import {
-  getTeamFromAirtable,
-  getCompaniesFromAirtable,
-  getBlogPostsFromAirtable,
-  getBlogPostBySlugFromAirtable,
-  getProjectsFromAirtable,
-  getProjectBySlugFromAirtable,
-  getProjects,
-  getBlogPosts,
-  getSiteConfig,
-  getNavigation,
-  type Project,
-  type BlogPost,
-  type TeamMember,
-  type SiteConfig,
-  type Navigation,
-} from "./airtable";
-import Airtable from "airtable";
-import { SiAirtable } from "react-icons/si";
-import { IconType } from "react-icons";
-
-// Types
-export interface Testimonial {
-  id: string;
-  quote: string;
-  author: string;
-  role: string;
-  company: string;
-  image: string;
-  featured: boolean;
-}
-
-export interface Company {
-  id: string;
-  name: string;
-  logo: Airtable.Attachment;
-  url: string;
-  slug: string;
-  order: number;
-}
-
-export interface Badge {
-  id: string;
-  name: string;
-  image: IconType;
-  url: string;
-}
-
-export const badges: Badge[] = [
-  {
-    id: "1",
-    name: "Airtable Services Partner",
-    image: SiAirtable,
-    url: "https://ecosystem.airtable.com/consultants/useefficiently/",
-  },
-];
-
-// Re-export types
-export type {
+import type {
   Project,
   BlogPost,
   TeamMember,
+  Company,
+  Testimonial,
+  Service,
   SiteConfig,
   Navigation,
+  Career,
+} from "./types";
+
+import {
+  getProjectsFromAirtable,
+  getProjectBySlugFromAirtable,
+  getBlogPostsFromAirtable,
+  getBlogPostBySlugFromAirtable,
+  getTeamFromAirtable,
+  getCompaniesFromAirtable,
+  getTestimonialsFromAirtable,
+  getServicesFromAirtable,
+  getServiceBySlugFromAirtable,
+  getSiteConfigFromAirtable,
+  getNavigationFromAirtable,
+  getCareersFromAirtable,
+} from "@/lib/airtable";
+
+// Cache duration in milliseconds (6 hours)
+const CACHE_DURATION = 6 * 60 * 60 * 1000;
+
+// Cache storage with timestamps
+type CacheEntry<T> = {
+  data: T;
+  timestamp: number;
 };
 
-// Centralized data fetching with caching
-let projectsCache: Project[] | null = null;
-let blogPostsCache: BlogPost[] | null = null;
-let teamCache: TeamMember[] | null = null;
-let siteConfigCache: SiteConfig | null = null;
-let navigationCache: Navigation[] | null = null;
+const cache: { [key: string]: CacheEntry<any> } = {};
 
-export async function getTeam(): Promise<TeamMember[]> {
-  try {
-    const airtableTeam = await getTeamFromAirtable();
-    if (airtableTeam.length > 0) {
-      return airtableTeam;
-    }
-  } catch (error) {
-    console.error(
-      "Error fetching team from Airtable, using fallback data:",
-      error
-    );
+// Cache helper functions
+function getCachedData<T>(key: string): T | null {
+  const entry = cache[key];
+  if (!entry) return null;
+
+  const isExpired = Date.now() - entry.timestamp > CACHE_DURATION;
+  if (isExpired) {
+    delete cache[key];
+    return null;
   }
 
-  // Fallback data if Airtable fetch fails
-  //return team.sort((a, b) => a.order - b.order)
-  return [];
+  return entry.data;
 }
 
-export async function getAllProjects(): Promise<Project[]> {
-  if (!projectsCache) {
-    projectsCache = await getProjects();
-  }
-  return projectsCache;
+function setCachedData<T>(key: string, data: T): void {
+  cache[key] = {
+    data,
+    timestamp: Date.now(),
+  };
 }
 
-export async function getFeaturedProjects(): Promise<Project[]> {
-  try {
-    const airtableProjects = await getProjectsFromAirtable();
-    if (airtableProjects) {
-      return airtableProjects.filter((project) => project.featured);
-    }
-  } catch (error) {
-    console.error(
-      "Error fetching featured projects from Airtable, using fallback data:",
-      error
-    );
-  }
+// Project functions
+export async function getProjects(view: string): Promise<Project[]> {
+  const cacheKey = `projects:${view}`;
+  const cached = getCachedData<Project[]>(cacheKey);
+  if (cached) return cached;
 
-  // Fallback to static data if Airtable fetch fails
-  return [];
+  const projects = await getProjectsFromAirtable(view);
+  if (projects) {
+    setCachedData(cacheKey, projects);
+  }
+  return projects || [];
 }
 
 export async function getProjectBySlug(slug: string): Promise<Project | null> {
-  try {
-    const airtableProject = await getProjectBySlugFromAirtable(slug);
-    if (airtableProject) {
-      return airtableProject;
-    }
-  } catch (error) {
-    console.error(
-      "Error fetching project from Airtable, using fallback data:",
-      error
-    );
-  }
+  const cacheKey = `project:${slug}`;
+  const cached = getCachedData<Project>(cacheKey);
+  if (cached) return cached;
 
-  // Fallback to static data if Airtable fetch fails
-  return null;
+  const project = await getProjectBySlugFromAirtable(slug);
+  if (project) {
+    setCachedData(cacheKey, project);
+  }
+  return project;
 }
 
-export async function getAllBlogPosts(): Promise<BlogPost[]> {
-  if (!blogPostsCache) {
-    blogPostsCache = await getBlogPosts();
+// Blog functions
+export async function getBlogPosts(view: string): Promise<BlogPost[]> {
+  const cacheKey = `blogPosts:${view}`;
+  const cached = getCachedData<BlogPost[]>(cacheKey);
+  if (cached) return cached;
+
+  const posts = await getBlogPostsFromAirtable(view);
+  if (posts) {
+    setCachedData(cacheKey, posts);
   }
-  return blogPostsCache;
+  return posts || [];
 }
 
 export async function getBlogPostBySlug(
   slug: string
 ): Promise<BlogPost | null> {
-  try {
-    const airtablePost = await getBlogPostBySlugFromAirtable(slug);
-    if (airtablePost) {
-      return airtablePost;
-    }
-  } catch (error) {
-    console.error(
-      "Error fetching blog post from Airtable, using fallback data:",
-      error
-    );
-  }
+  const cacheKey = `blogPost:${slug}`;
+  const cached = getCachedData<BlogPost>(cacheKey);
+  if (cached) return cached;
 
-  // Fallback to static data if Airtable fetch fails
-  return null;
+  const post = await getBlogPostBySlugFromAirtable(slug);
+  if (post) {
+    setCachedData(cacheKey, post);
+  }
+  return post;
 }
 
-/* export async function getFeaturedTestimonials(): Promise<Testimonial[]> {
-  return testimonials.filter((testimonial) => testimonial.featured);
-} */
+// Team functions
+export async function getTeam(): Promise<TeamMember[]> {
+  const cacheKey = "team";
+  const cached = getCachedData<TeamMember[]>(cacheKey);
+  if (cached) return cached;
 
+  const team = await getTeamFromAirtable();
+  if (team) {
+    setCachedData(cacheKey, team);
+  }
+  return team || [];
+}
+
+// Company functions
 export async function getCompanies(): Promise<Company[]> {
-  try {
-    console.log("Fetching companies from Airtable...");
-    const companies = await getCompaniesFromAirtable();
-    console.log("Companies fetched:", companies.length);
-    if (companies.length > 0) {
-      return companies;
-    } else {
-      console.log("No companies found in Airtable");
-    }
-  } catch (error) {
-    console.error("Error fetching companies from Airtable:", error);
+  const cacheKey = "companies";
+  const cached = getCachedData<Company[]>(cacheKey);
+  if (cached) return cached;
+
+  const companies = await getCompaniesFromAirtable();
+  if (companies) {
+    setCachedData(cacheKey, companies);
   }
-
-  // Return empty array if Airtable fetch fails
-  return [];
+  return companies || [];
 }
 
-export async function getBadges(): Promise<Badge[]> {
-  return badges;
-}
+// Testimonial functions
+export async function getTestimonials(): Promise<Testimonial[]> {
+  const cacheKey = "testimonials";
+  const cached = getCachedData<Testimonial[]>(cacheKey);
+  if (cached) return cached;
 
-export async function getFeaturedBlogPosts(): Promise<BlogPost[]> {
-  try {
-    const allPosts = await getBlogPostsFromAirtable();
-    // For now, return the first 3 posts as featured
-    return allPosts.slice(0, 3);
-  } catch (error) {
-    console.error(
-      "Error fetching featured blog posts from Airtable, using fallback data:",
-      error
-    );
+  const testimonials = await getTestimonialsFromAirtable();
+  if (testimonials) {
+    setCachedData(cacheKey, testimonials);
   }
-
-  // Fallback to static data if Airtable fetch fails
-  return [];
+  return testimonials || [];
 }
 
-export async function getTeamMembers(): Promise<TeamMember[]> {
-  if (!teamCache) {
-    teamCache = await getTeam();
+// Service functions
+export async function getServices(view: string): Promise<Service[]> {
+  const cacheKey = `services:${view}`;
+  const cached = getCachedData<Service[]>(cacheKey);
+  if (cached) return cached;
+
+  const services = await getServicesFromAirtable(view);
+  if (services) {
+    setCachedData(cacheKey, services);
   }
-  return teamCache;
+  return services || [];
 }
 
-export async function getSiteConfiguration(): Promise<SiteConfig | null> {
-  if (!siteConfigCache) {
-    siteConfigCache = await getSiteConfig();
+export async function getServiceBySlug(slug: string): Promise<Service | null> {
+  const cacheKey = `service:${slug}`;
+  const cached = getCachedData<Service>(cacheKey);
+  if (cached) return cached;
+
+  const service = await getServiceBySlugFromAirtable(slug);
+  if (service) {
+    setCachedData(cacheKey, service);
   }
-  return siteConfigCache;
+  return service;
 }
 
-export async function getNavigationItems(): Promise<Navigation[]> {
-  if (!navigationCache) {
-    navigationCache = await getNavigation();
+// Site config functions
+export async function getSiteConfig(): Promise<SiteConfig | null> {
+  const cacheKey = "siteConfig";
+  const cached = getCachedData<SiteConfig>(cacheKey);
+  if (cached) return cached;
+
+  const config = await getSiteConfigFromAirtable();
+  if (config) {
+    setCachedData(cacheKey, config);
   }
-  return navigationCache;
+  return config;
 }
 
-// Single item fetchers (no caching needed)
-export async function getProjectBySlugWithCache(slug: string): Promise<Project | null> {
-  const projects = await getAllProjects();
-  return projects.find((p) => p.slug === slug) || getProjectBySlug(slug);
+// Navigation functions
+export async function getNavigation(): Promise<Navigation[]> {
+  const cacheKey = "navigation";
+  const cached = getCachedData<Navigation[]>(cacheKey);
+  if (cached) return cached;
+
+  const navigation = await getNavigationFromAirtable();
+  if (navigation) {
+    setCachedData(cacheKey, navigation);
+  }
+  return navigation || [];
 }
 
-export async function getBlogPostBySlugWithCache(slug: string): Promise<BlogPost | null> {
-  const posts = await getAllBlogPosts();
-  return posts.find((p) => p.slug === slug) || getBlogPostBySlug(slug);
+// Career functions
+export async function getCareers(): Promise<Career[]> {
+  const cacheKey = "careers";
+  const cached = getCachedData<Career[]>(cacheKey);
+  if (cached) return cached;
+
+  const careers = await getCareersFromAirtable();
+  if (careers) {
+    setCachedData(cacheKey, careers);
+  }
+  return careers || [];
 }
 
-// Cache invalidation (use when needed)
-export function invalidateCache() {
-  projectsCache = null;
-  blogPostsCache = null;
-  teamCache = null;
-  siteConfigCache = null;
-  navigationCache = null;
+// Cache invalidation function
+export function invalidateCache(key?: string): void {
+  if (key) {
+    delete cache[key];
+  } else {
+    // Clear all cache
+    Object.keys(cache).forEach((k) => delete cache[k]);
+  }
 }

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getSiteConfig } from '@/lib/airtable';
+import { getSiteConfig } from '@/lib/data';
 
 export async function GET() {
   const siteConfig = await getSiteConfig();

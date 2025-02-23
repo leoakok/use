@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { Suspense } from "react";
-import { getCareers } from "@/lib/airtable";
+import { getCareers } from "@/lib/data";
 import CareerList, { CareerSkeleton } from "./CareerList";
 import {
   EnvelopeIcon,
@@ -9,7 +9,6 @@ import {
 } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { Header } from "@/components/Header";
-export const revalidate = 86400; // Revalidate every 24 hours
 
 export async function generateMetadata(): Promise<Metadata> {
   const careers = await getCareers();

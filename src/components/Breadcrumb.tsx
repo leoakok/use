@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronRightIcon, HomeIcon } from "@heroicons/react/24/outline";
-import { SchemaOrg } from "./SchemaOrg";
 
 export function Breadcrumb() {
   const pathname = usePathname();
@@ -16,34 +15,10 @@ export function Breadcrumb() {
     return { href, label };
   });
 
-  // Generate schema data
-  const schemaData = {
-    "@type": "BreadcrumbList" as const,
-    itemListElement: [
-      {
-        "@type": "ListItem" as const,
-        position: 1,
-        item: {
-          "@id": "/",
-          name: "Home",
-        },
-      },
-      ...breadcrumbs.map((item, index) => ({
-        "@type": "ListItem" as const,
-        position: index + 2,
-        item: {
-          "@id": item.href,
-          name: item.label,
-        },
-      })),
-    ],
-  };
-
   if (segments.length === 0) return null;
 
   return (
     <>
-      <SchemaOrg data={schemaData} />
       <nav aria-label="Breadcrumb" className="mb-8">
         <ol className="flex items-center space-x-2 text-sm">
           <li>

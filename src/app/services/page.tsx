@@ -1,11 +1,10 @@
-import { getServicesFromAirtable } from "@/lib/airtable";
+import { getServices } from "@/lib/data";
 import { Metadata } from "next";
 import { Suspense } from "react";
 import ServicesList, { ServicesSkeleton } from "./ServicesList";
 import PageComponent from "@/components/PageComponent";
 import Section from "@/components/Section";
 
-export const revalidate = 86400; // Revalidate every 24 hours
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = "Services | Design Agency";
@@ -37,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 async function ServicesListWrapper() {
-  const services = await getServicesFromAirtable();
+  const services = await getServices();
   return <ServicesList services={services} />;
 }
 

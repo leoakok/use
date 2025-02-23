@@ -1,10 +1,9 @@
-import { getServiceBySlugFromAirtable } from "@/lib/airtable";
+import { getServiceBySlug } from "@/lib/data";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import { Metadata } from "next";
-import { SchemaOrg } from "@/components/SchemaOrg";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import Section from "@/components/Section";
 
@@ -19,7 +18,7 @@ type Props = {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params;
 
-  const service = await getServiceBySlugFromAirtable(params.slug);
+  const service = await getServiceBySlug(params.slug);
 
   if (!service) {
     notFound();
@@ -35,8 +34,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       images: [
         {
           url:
-            service.coverImage?.thumbnails?.large?.url ||
-            service.coverImage?.url,
+            service.coverImage[0]?.thumbnails?.large?.url ||
+            service.coverImage[0]?.url,
           width: 1200,
           height: 630,
           alt: service.title,
@@ -48,7 +47,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       title: `${service.title} | Services`,
       description: service.description,
       images: [
-        service.coverImage?.thumbnails?.large?.url || service.coverImage?.url,
+        service.coverImage[0]?.thumbnails?.large?.url ||
+          service.coverImage[0]?.url,
       ],
     },
   };
@@ -56,53 +56,11 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function ServicePage(props: Props) {
   const params = await props.params;
-  const service = await getServiceBySlugFromAirtable(params.slug);
+  const service = await getServiceBySlug(params.slug);
   if (!service) return null;
-
-  // Generate service schema
-  const serviceSchema = {
-    "@type": "Service" as const,
-    name: service.title,
-    description: service.description,
-    provider: {
-      "@type": "Organization",
-      name: "UseEfficiently",
-      image: `${process.env.NEXT_PUBLIC_BASE_URL}/images/logo.png`,
-    },
-    image:
-      service.coverImage?.thumbnails?.large?.url || service.coverImage?.url,
-    offers: {
-      "@type": "Offer",
-      availability: "https://schema.org/InStock",
-    },
-    serviceType: service.title,
-    areaServed: {
-      "@type": "Place",
-      name: "Worldwide",
-    },
-  };
-
-  // Generate FAQ schema if service has features
-  const faqSchema =
-    service.features?.length > 0
-      ? {
-          "@type": "FAQPage" as const,
-          mainEntity: service.features.map((feature, index) => ({
-            "@type": "Question" as const,
-            name: `What does ${service.title} include?`,
-            acceptedAnswer: {
-              "@type": "Answer" as const,
-              text: feature,
-            },
-            position: index + 1,
-          })),
-        }
-      : null;
 
   return (
     <>
-      <SchemaOrg data={serviceSchema} />
-      {faqSchema && <SchemaOrg data={faqSchema} />}
       <Breadcrumb />
       {/* Back Link */}
       <Link
@@ -119,13 +77,15 @@ export default async function ServicePage(props: Props) {
         <div className="space-y-6">
           <div className="w-16 h-16 rounded-lg overflow-hidden bg-dark-100 dark:bg-dark-100">
             <Image
-              src={service.icon?.thumbnails?.large?.url || service.icon?.url}
+              src={
+                service.icon[0]?.thumbnails?.large?.url || service.icon[0]?.url
+              }
               alt={service.title}
               className="w-full h-full object-cover"
               width={64}
               height={64}
               placeholder="blur"
-              blurDataURL={service.icon?.thumbnails?.small?.url}
+              blurDataURL={service.icon[0]?.thumbnails?.small?.url}
               priority
             />
           </div>
@@ -140,15 +100,15 @@ export default async function ServicePage(props: Props) {
         <div className="aspect-[4/3] rounded-lg overflow-hidden">
           <Image
             src={
-              service.coverImage?.thumbnails?.large?.url ||
-              service.coverImage?.url
+              service.coverImage[0]?.thumbnails?.large?.url ||
+              service.coverImage[0]?.url
             }
             alt={service.title}
             className="w-full h-full object-cover"
             width={800}
             height={600}
             placeholder="blur"
-            blurDataURL={service.coverImage?.thumbnails?.small?.url}
+            blurDataURL={service.coverImage[0]?.thumbnails?.small?.url}
             priority
           />
         </div>
@@ -184,8 +144,9 @@ export default async function ServicePage(props: Props) {
         {/* Call to Action */}
         <Section
           title="Start a Project"
-          description={`Let&apos;s discuss how we can help you achieve your goals with
+          description={`Let's discuss how we can help you achieve your goals with
                 our ${service.title.toLowerCase()} services.`}
+          className="space-y-6"
         >
           <Link prefetch={true} href="/contact" className="button inline-flex">
             Get in Touch

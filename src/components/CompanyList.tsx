@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Company } from "@/lib/data";
+import { Company } from "@/lib/types";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 
 interface CompanyListProps {
@@ -23,7 +23,7 @@ export default function CompanyList({ companies }: CompanyListProps) {
         >
           <div className="w-12 h-full relative flex-shrink-0">
             <Image
-              src={company.logo?.thumbnails?.large?.url || company.logo?.url}
+              src={company.logo[0]?.thumbnails?.large?.url || company.logo[0]?.url}
               alt={company.name}
               className="w-full h-full object-contain"
               width={800}

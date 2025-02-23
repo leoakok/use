@@ -1,6 +1,6 @@
 "use client";
 
-import { Career } from "@/lib/airtable";
+import { Career } from "@/lib/data";
 import Link from "next/link";
 
 interface CareerListProps {

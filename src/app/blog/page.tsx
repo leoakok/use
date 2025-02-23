@@ -1,13 +1,13 @@
-import { getAllBlogPosts } from "@/lib/data";
+import { getBlogPosts } from "@/lib/data";
 import BlogList, { BlogSkeleton } from "./BlogList";
 import { Suspense } from "react";
 import { Metadata } from "next";
 import { Header } from "@/components/Header";
 
-export const revalidate = 86400; // Revalidate every 24 hours
+const blogPosts = await getBlogPosts("All");
 
 export async function generateMetadata(): Promise<Metadata> {
-  const posts = await getAllBlogPosts();
+  const posts = await blogPosts;
   const postCount = posts.length;
   const categories = [...new Set(posts.map((post) => post.category))];
   const latestPost = posts[0]; // Posts are already sorted by date
@@ -20,10 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   }". Discover our perspective on design, technology, and user experience.`;
 
   // Get the latest post's cover image URL
-  const imageUrl = latestPost?.coverImage
-    ? latestPost.coverImage?.thumbnails?.large?.url ||
-      latestPost.coverImage?.url
-    : `${process.env.NEXT_PUBLIC_BASE_URL}/images/og-blog.jpg`;
+  const imageUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/images/og-blog.jpg`;
 
   // Get image dimensions
   const imageWidth = 1200;
@@ -51,32 +48,11 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       images: [imageUrl],
     },
-    // Add more dynamic metadata
-    keywords: [
-      ...categories,
-      "blog",
-      "design",
-      "minimalism",
-      "user experience",
-    ],
-    authors: posts.slice(0, 3).map((post) => ({
-      name: post.author.name,
-      url: `${
-        process.env.NEXT_PUBLIC_BASE_URL
-      }/blog?author=${encodeURIComponent(post.author.name)}`,
-    })),
-    category: "Blog",
-    alternates: {
-      canonical: `${process.env.NEXT_PUBLIC_BASE_URL}/blog`,
-      types: {
-        "application/rss+xml": `${process.env.NEXT_PUBLIC_BASE_URL}/blog/feed.xml`,
-      },
-    },
   };
 }
 
 export default async function Blog() {
-  const posts = await getAllBlogPosts();
+  const posts = await blogPosts;
   const categories = [...new Set(posts.map((post) => post.category))];
 
   return (
@@ -96,6 +72,6 @@ export default async function Blog() {
 }
 
 async function BlogListWrapper() {
-  const posts = await getAllBlogPosts();
+  const posts = await blogPosts;
   return <BlogList posts={posts} />;
 }

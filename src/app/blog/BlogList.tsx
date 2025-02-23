@@ -1,6 +1,6 @@
 "use client";
 
-import { BlogPost } from "@/lib/data";
+import { BlogPost } from "@/lib/types";
 import { useState, useEffect } from "react";
 import { Card } from "@/components/Card";
 
@@ -152,11 +152,10 @@ export default function BlogList({ posts }: BlogListProps) {
             {filteredPosts.map((post, index) => (
               <Card
                 key={post.id}
-                id={index}
-                slug={post.slug}
+                index={index}
                 title={post.title}
                 description={post.description}
-                image={post.coverImage}
+                image={post.coverImage[0]}
                 imageWidth={800}
                 imageHeight={600}
                 link={`/blog/${post.slug}`}

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Service } from "@/lib/airtable";
+import { Service } from "@/lib/data";
 import { Card } from "@/components/Card";
 
 interface ServicesListProps {
@@ -111,8 +111,7 @@ export default function ServicesList({ services }: ServicesListProps) {
       {services.map((service, index) => (
         <Card
           key={service.id}
-          id={index}
-          slug={service.slug}
+          index={index}
           title={service.title}
           description={service.description}
           image={service.icon}

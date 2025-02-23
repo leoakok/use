@@ -1,14 +1,14 @@
 import { MetadataRoute } from 'next';
-import { getProjectsFromAirtable, getBlogPostsFromAirtable, getServicesFromAirtable } from '@/lib/airtable';
+import { getProjects, getBlogPosts, getServices } from '@/lib/data';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://useefficiently.com';
   const lastModified = new Date();
 
   // Get dynamic data
-  const projects = await getProjectsFromAirtable() || [];
-  const posts = await getBlogPostsFromAirtable() || [];
-  const services = await getServicesFromAirtable() || [];
+  const projects = await getProjects() || [];
+  const posts = await getBlogPosts() || [];
+  const services = await getServices() || [];
 
   // Static routes with enhanced metadata
   const staticRoutes = [

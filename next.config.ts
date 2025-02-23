@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
     imageSizes: [16, 32, 48, 64, 96, 128, 256],
-    minimumCacheTTL: 60,
+    minimumCacheTTL: 7200,
     remotePatterns: [
       {
         protocol: "https",
@@ -92,7 +92,40 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  webpack: (config, { isServer }) => {
+/*   webpack: (config, { dev, isServer }) => {
+    if (!dev) {
+      config.optimization = {
+        ...config.optimization,
+        minimize: true,
+        concatenateModules: true,
+        splitChunks: {
+          chunks: 'all',
+          minSize: 20000,
+          maxSize: 244000,
+          minChunks: 1,
+          maxAsyncRequests: 30,
+          maxInitialRequests: 30,
+          cacheGroups: {
+            default: false,
+            vendors: false,
+            framework: {
+              chunks: 'all',
+              name: 'framework',
+              test: /(?<!node_modules.*)[\\/]node_modules[\\/](react|react-dom|scheduler|next)[\\/]/,
+              priority: 40,
+              enforce: true,
+            },
+            lib: {
+              test: /[\\/]node_modules[\\/]/,
+              name: 'lib',
+              priority: 30,
+              minChunks: 2,
+            },
+          },
+        },
+      };
+    }
+
     if (!isServer) {
       config.resolve = {
         ...config.resolve,
@@ -122,7 +155,7 @@ const nextConfig: NextConfig = {
     };
 
     return config;
-  },
+  }, */
   reactStrictMode: true,
   typescript: {
     ignoreBuildErrors: false,
@@ -135,6 +168,11 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: {
     scrollRestoration: true,
+    turbo: {
+      rules: {
+        // Add any custom Turbopack rules here
+      },
+    },
   },
   async redirects() {
     return [

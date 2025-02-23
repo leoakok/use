@@ -6,8 +6,9 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PageTransition } from "@/components/PageTransition";
 import { CookieConsent } from "@/components/CookieConsent";
-import { SchemaOrg } from "@/components/SchemaOrg";
 import { defaultViewport } from "@/lib/viewport";
+
+export const revalidate = 86400;
 
 const inter = Inter({
   subsets: ["latin"],
@@ -138,135 +139,6 @@ export const metadata: Metadata = {
 
 export const viewport = defaultViewport;
 
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "UseEfficiently",
-  url: process.env.NEXT_PUBLIC_BASE_URL || "",
-  logo: `${process.env.NEXT_PUBLIC_BASE_URL}/images/logo.png`,
-  image: `${process.env.NEXT_PUBLIC_BASE_URL}/images/logo.png`,
-  description:
-    "Award-winning digital design agency creating meaningful experiences through minimalist design principles.",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "123 Design Street",
-    addressLocality: "Toronto",
-    addressRegion: "ON",
-    postalCode: "M5V 2T6",
-    addressCountry: "CA",
-  },
-  contactPoint: [
-    {
-      "@type": "ContactPoint",
-      telephone: "+1-555-123-4567",
-      contactType: "customer service",
-      email: "hello@useefficiently.com",
-      availableLanguage: ["English"],
-      areaServed: ["CA", "US", "GB"],
-    },
-  ],
-  sameAs: [
-    "https://twitter.com/useefficiently",
-    "https://linkedin.com/company/useefficiently",
-    "https://instagram.com/useefficiently",
-    "https://github.com/useefficiently",
-    "https://dribbble.com/useefficiently",
-    "https://behance.net/useefficiently",
-  ],
-  foundingDate: "2023",
-  founders: [
-    {
-      "@type": "Person",
-      name: "UseEfficiently Team",
-      jobTitle: "Founder & CEO",
-    },
-  ],
-  numberOfEmployees: {
-    "@type": "QuantitativeValue",
-    value: 10,
-    unitText: "employees",
-  },
-  knowsAbout: [
-    "Digital Design",
-    "Web Development",
-    "UI/UX Design",
-    "Digital Strategy",
-    "Minimalist Design",
-    "User Experience",
-  ],
-  areaServed: {
-    "@type": "GeoCircle",
-    geoMidpoint: {
-      "@type": "GeoCoordinates",
-      latitude: 43.6532,
-      longitude: -79.3832,
-    },
-    geoRadius: "5000 km",
-  },
-  award: [
-    {
-      "@type": "Award",
-      name: "Best Digital Design Agency 2023",
-      description:
-        "Recognized for excellence in digital design and development",
-    },
-  ],
-} as const;
-
-const websiteSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "UseEfficiently",
-  url: process.env.NEXT_PUBLIC_BASE_URL || "",
-  description:
-    "Award-winning digital design agency creating meaningful experiences through minimalist design principles.",
-  publisher: {
-    "@type": "Organization",
-    name: "UseEfficiently",
-    logo: `${process.env.NEXT_PUBLIC_BASE_URL}/images/logo.png`,
-  },
-  potentialAction: [
-    {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${process.env.NEXT_PUBLIC_BASE_URL}/search?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
-    {
-      "@type": "ViewAction",
-      target: [
-        {
-          "@type": "EntryPoint",
-          urlTemplate: `${process.env.NEXT_PUBLIC_BASE_URL}/portfolio`,
-          name: "View Our Portfolio",
-        },
-      ],
-    },
-    {
-      "@type": "CommunicateAction",
-      target: [
-        {
-          "@type": "EntryPoint",
-          urlTemplate: `${process.env.NEXT_PUBLIC_BASE_URL}/contact`,
-          name: "Contact Us",
-        },
-      ],
-    },
-  ],
-  sameAs: [
-    "https://twitter.com/useefficiently",
-    "https://linkedin.com/company/useefficiently",
-    "https://instagram.com/useefficiently",
-    "https://github.com/useefficiently",
-  ],
-  inLanguage: ["en-US", "en-GB"],
-  copyrightYear: "2023",
-  isAccessibleForFree: true,
-  isFamilyFriendly: true,
-} as const;
-
 export default function RootLayout({
   children,
 }: {
@@ -352,8 +224,7 @@ export default function RootLayout({
         />
       </head>
       <body className={`${inter.variable} font-sans antialiased`}>
-        <SchemaOrg data={organizationSchema} />
-        <SchemaOrg data={websiteSchema} />
+
         <Providers>
           <Navbar />
           <PageTransition>

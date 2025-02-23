@@ -6,7 +6,6 @@ import { getEventTypes } from "@/lib/cal";
 import { generateMetadata as baseGenerateMetadata } from "@/lib/metadataGenerator";
 import PageComponent from "@/components/PageComponent";
 import Section from "@/components/Section";
-export const revalidate = 86400; // Revalidate every 24 hours
 
 export async function generateMetadata(): Promise<Metadata> {
   return baseGenerateMetadata({
