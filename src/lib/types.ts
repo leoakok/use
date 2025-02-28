@@ -27,14 +27,14 @@ export interface BlogPost {
   title: string;
   slug: string;
   description: string;
-  content?: string;
+  content: string;
   coverImage: Attachment[];
   category: string;
   date: string;
   readTime: string;
-  authorName?: string;
-  authorRole?: string;
-  authorImage?: Attachment[];
+  authorName: string;
+  authorRole: string;
+  authorImage: Attachment[];
 }
 
 export interface TeamMember {

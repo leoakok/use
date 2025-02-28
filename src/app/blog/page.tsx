@@ -10,21 +10,13 @@ export async function generateMetadata(): Promise<Metadata> {
   const posts = await blogPosts;
   const postCount = posts.length;
   const categories = [...new Set(posts.map((post) => post.category))];
-  const latestPost = posts[0]; // Posts are already sorted by date
-
+  const latestPost = posts[0];
   const title = "Design Journal | Insights on Minimalist Design";
   const description = `Explore ${postCount} articles across ${categories.join(
     ", "
   )}, featuring our latest insights on "${
     latestPost?.title
   }". Discover our perspective on design, technology, and user experience.`;
-
-  // Get the latest post's cover image URL
-  const imageUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/images/og-blog.jpg`;
-
-  // Get image dimensions
-  const imageWidth = 1200;
-  const imageHeight = 630;
 
   return {
     title,
@@ -35,9 +27,9 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
       images: [
         {
-          url: imageUrl,
-          width: imageWidth,
-          height: imageHeight,
+          url: `${process.env.NEXT_PUBLIC_BASE_URL}/images/og-blog.jpg`,
+          width: 1200,
+          height: 630,
           alt: title,
         },
       ],
@@ -46,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title,
       description,
-      images: [imageUrl],
+      images: [`${process.env.NEXT_PUBLIC_BASE_URL}/images/og-blog.jpg`],
     },
   };
 }

@@ -8,8 +8,6 @@ import { PageTransition } from "@/components/PageTransition";
 import { CookieConsent } from "@/components/CookieConsent";
 import { defaultViewport } from "@/lib/viewport";
 
-export const revalidate = 86400;
-
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",

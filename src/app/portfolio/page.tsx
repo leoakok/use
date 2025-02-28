@@ -4,8 +4,10 @@ import { Suspense } from "react";
 import { Metadata } from "next";
 import PageComponent from "@/components/PageComponent";
 
+const allProjects = await getProjects("All");
+
 export async function generateMetadata(): Promise<Metadata> {
-  const projects = await getProjects();
+  const projects = await allProjects;
   if (!projects)
     return {
       title: "Design Portfolio | Minimalist Digital Experiences",
@@ -14,13 +16,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
   const projectCount = projects.length;
   const categories = [...new Set(projects.map((project) => project.category))];
-  const featuredProject = projects.find((p) => p.featured);
-
+  const latestProject = projects[0];
   const title = "Design Portfolio | Minimalist Digital Experiences";
   const description = `Explore ${projectCount} projects across ${categories.join(
     ", "
   )}, featuring our latest work "${
-    featuredProject?.title
+    latestProject?.title
   }". See how we create impactful digital experiences through minimalist design.`;
 
   return {
@@ -32,7 +33,6 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
       images: [
         {
-          // Use the featured project's image as the OG image if available
           url: `${process.env.NEXT_PUBLIC_BASE_URL}/images/og-portfolio.jpg`,
           width: 1200,
           height: 630,
@@ -50,7 +50,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Portfolio() {
-  const projects = await getProjects();
+  const projects = await allProjects;
+
   if (!projects) return null;
 
   const categories = [...new Set(projects.map((project) => project.category))];
@@ -72,7 +73,6 @@ export default async function Portfolio() {
 }
 
 async function PortfolioListWrapper() {
-  const projects = await getProjects();
-  if (!projects) return null;
+  const projects = await allProjects;
   return <PortfolioList projects={projects} />;
 }

@@ -58,50 +58,6 @@ export default function PortfolioList({ projects }: PortfolioListProps) {
     selectedTag === "All"
       ? projects
       : projects.filter((project) => project.services.includes(selectedTag));
-  {
-    /* <div className="space-y-12">
-    {filteredProjects.map((project) => (
-      <Link
-        prefetch={true}
-        key={project.id}
-        href={`/portfolio/${project.slug}`}
-        className="group block"
-      >
-        <article className="flex flex-col md:flex-row gap-6 items-start relative">
-          <div className="max-w-60 aspect-video rounded-lg overflow-hidden bg-dark-100 dark:bg-dark-100 flex-shrink-0">
-            <Image
-              src={
-                project.coverImage?.thumbnails?.large?.url ||
-                project.coverImage?.url
-              }
-              alt={project.title}
-              className="w-full h-full object-cover"
-              width={800}
-              height={600}
-              placeholder="blur"
-              blurDataURL={project.coverImage?.thumbnails?.small?.url}
-              loading="lazy"
-            />
-          </div>
-          <div className="flex-1 min-w-0">
-            <span className="text-sm text-dark-500 dark:text-gray-400">
-              {project.category}
-            </span>
-            <h2 className="text-lg font-medium">{project.title}</h2>
-            <p className="text-dark-600 dark:text-gray-400 line-clamp-2">
-              {project.description}
-            </p>
-          </div>
-
-          <div className="right-0 bottom-0 flex items-center text-sm text-dark-500 dark:text-gray-400 md:opacity-0 md:group-hover:opacity-100 transition-opacity whitespace-nowrap">
-            <span className="mr-2">View Project</span>
-            <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1 flex-shrink-0" />
-          </div>
-        </article>
-      </Link>
-    ))}
-  </div>; */
-  }
   return (
     <>
       {filteredProjects.length > 0 ? (

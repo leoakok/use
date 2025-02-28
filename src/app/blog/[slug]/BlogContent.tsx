@@ -5,17 +5,13 @@ import remarkGfm from "remark-gfm";
 import Link from "next/link";
 import type { Components } from "react-markdown";
 
-interface BlogContentProps {
-  content: string;
-}
-
 interface CodeBlockProps {
   inline?: boolean;
   className?: string;
   children?: React.ReactNode;
 }
 
-export function BlogContent({ content }: BlogContentProps) {
+export function BlogContent({ content }: { content: string }) {
   const components: Partial<Components> = {
     a: ({ href, children }) => (
       <Link

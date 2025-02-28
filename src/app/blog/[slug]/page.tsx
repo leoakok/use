@@ -8,6 +8,7 @@ import { ShareButton } from "./ShareButton";
 import { Metadata } from "next";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import Section from "@/components/Section";
+import BlogList from "../BlogList";
 
 type Props = {
   params: Promise<{
@@ -36,13 +37,13 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return {
     title: `${post.title} | Design Journal`,
     description: post.description,
-    authors: [{ name: post.author.name }],
+    authors: [{ name: post.authorName }],
     openGraph: {
       title: `${post.title} | Design Journal`,
       description: post.description,
       type: "article",
       publishedTime: post.date,
-      authors: [post.author.name],
+      authors: [post.authorName],
       images: [
         {
           url: imageUrl,
@@ -108,22 +109,22 @@ export default async function BlogPostPage(props: Props) {
           <div className="w-12 h-12 rounded-full overflow-hidden">
             <Image
               src={
-                post.author.image[0]?.thumbnails?.large?.url ||
-                post.author.image[0]?.url
+                post.authorImage[0]?.thumbnails?.large?.url ||
+                post.authorImage[0]?.url
               }
-              alt={post.author.name}
+              alt={post.authorName}
               className="w-full h-full object-cover"
               width={48}
               height={48}
               placeholder="blur"
-              blurDataURL={post.author.image[0]?.thumbnails?.small?.url}
+              blurDataURL={post.authorImage[0]?.thumbnails?.small?.url}
               loading="lazy"
             />
           </div>
           <div>
-            <p className="font-medium">{post.author.name}</p>
+            <p className="font-medium">{post.authorName}</p>
             <p className="text-sm text-dark-500 dark:text-gray-400">
-              {post.author.role} • {post.readTime}
+              {post.authorRole} • {post.readTime}
             </p>
           </div>
         </div>
@@ -150,12 +151,10 @@ export default async function BlogPostPage(props: Props) {
       <BlogContent content={post.content} />
       {/* Call to Action */}
       <Section
-        title="Start a Project"
+        title="Read other blog posts"
         description="Let's discuss how we can help you achieve your goals with our services."
       >
-        <Link prefetch={true} href="/contact" className="button inline-flex">
-          Get in Touch
-        </Link>
+        <BlogList posts={posts} />
       </Section>
     </>
   );
