@@ -17,6 +17,11 @@ const nextConfig: NextConfig = {
         hostname: "v5.airtableusercontent.com",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "picsum.photos",
+        pathname: "/**",
+      },
     ],
   },
   async headers() {

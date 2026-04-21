@@ -5,67 +5,115 @@ import Link from "next/link";
 import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import { BlogContent } from "./BlogContent";
 import { ShareButton } from "./ShareButton";
-import { Metadata } from "next";
+import { Metadata, ResolvingMetadata } from "next";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import Section from "@/components/Section";
 import BlogList from "../BlogList";
+import { cache } from "react";
+import { 
+  createArticleStructuredData, 
+  createBaseMetadata, 
+  getAbsoluteImageUrl,
+  getAbsoluteUrl,
+  createArticleOpenGraph
+} from "@/lib/metadata";
 
 type Props = {
-  params: Promise<{
+  params: {
     slug: string;
-  }>;
+  };
+  searchParams: { [key: string]: string | string[] | undefined };
 };
 
+// Shared data fetching function with cache to avoid redundant fetches
+const getBlogPost = cache(async (slug: string) => {
+  return getBlogPostBySlug(slug);
+});
+
 // Generate metadata for the page
-export async function generateMetadata(props: Props): Promise<Metadata> {
-  const params = await props.params;
+export async function generateMetadata(
+  { params }: Props,
+  parent: ResolvingMetadata
+): Promise<Metadata> {
+  // Fetch data for metadata
+  const post = await getBlogPost(params.slug);
 
-  const post = await getBlogPostBySlug(params.slug);
-
+  // Handle case when post is not found
   if (!post) {
-    return {};
+    return {
+      title: 'Post Not Found | Design Journal',
+      description: 'The requested blog post could not be found.',
+    };
   }
 
-  // Get the actual cover image URL
-  const imageUrl =
-    post.coverImage[0]?.thumbnails?.large?.url || post.coverImage[0]?.url;
+  // Get the actual cover image URL with proper absolute URL
+  const relativeImageUrl = post.coverImage[0]?.thumbnails?.large?.url || post.coverImage[0]?.url;
+  const absoluteImageUrl = getAbsoluteImageUrl(relativeImageUrl);
+  const canonicalUrl = getAbsoluteUrl(`/blog/${params.slug}`);
 
-  // Get image dimensions
-  const imageWidth = 1200;
-  const imageHeight = 630;
+  // Use template literals for dynamic content
+  const title = `${post.title} | Design Journal`;
+  const postDate = new Date(post.date).toISOString();
+  
+  // Extract parent metadata for inheritance
+  const parentMetadata = await parent;
+  const siteDescription = parentMetadata.description || 'Design Journal - Insights on Minimalist Design';
 
-  return {
-    title: `${post.title} | Design Journal`,
+  // Create base metadata with our utility
+  const baseMetadata = createBaseMetadata({
+    title,
+    description: post.description || siteDescription,
+    path: `/blog/${params.slug}`,
+    imageUrl: absoluteImageUrl,
+    type: 'article'
+  });
+  
+  // Create article OpenGraph data
+  const articleOpenGraph = createArticleOpenGraph({
+    title,
     description: post.description,
+    url: canonicalUrl,
+    imageUrl: absoluteImageUrl,
+    publishedTime: postDate,
+    modifiedTime: postDate,
+    authors: [post.authorName],
+    section: post.category,
+    tags: ['design', 'journal', post.category].filter(Boolean) as string[]
+  });
+  
+  // Create structured data for the article
+  const articleStructuredData = createArticleStructuredData({
+    title: post.title,
+    description: post.description,
+    imageUrl: absoluteImageUrl,
+    authorName: post.authorName,
+    publishDate: postDate,
+    url: canonicalUrl
+  });
+
+  // Return enhanced metadata
+  return {
+    ...baseMetadata,
     authors: [{ name: post.authorName }],
-    openGraph: {
-      title: `${post.title} | Design Journal`,
-      description: post.description,
-      type: "article",
-      publishedTime: post.date,
-      authors: [post.authorName],
-      images: [
-        {
-          url: imageUrl,
-          width: imageWidth,
-          height: imageHeight,
-          alt: post.title,
-        },
-      ],
-    },
+    keywords: ['design', 'journal', post.category, 'blog'].filter(Boolean),
+    openGraph: articleOpenGraph,
     twitter: {
-      card: "summary_large_image",
-      title: `${post.title} | Design Journal`,
-      description: post.description,
-      images: [imageUrl],
+      ...baseMetadata.twitter,
       creator: "@yourtwitterhandle", // Replace with your Twitter handle
+    },
+    // Structured data for articles
+    other: {
+      'application/ld+json': JSON.stringify(articleStructuredData)
     },
   };
 }
 
-export default async function BlogPostPage(props: Props) {
-  const params = await props.params;
-  const post = await getBlogPostBySlug(params.slug);
+export default async function BlogPostPage({ params }: Props) {
+  // Use the shared cached function for data fetching
+  const post = await getBlogPost(params.slug);
+  
+  // Get related posts for the "Read other blog posts" section
+  const relatedPosts = await getBlogPostBySlug(params.slug);
 
   if (!post) {
     notFound();
@@ -149,12 +197,13 @@ export default async function BlogPostPage(props: Props) {
 
       {/* Post Content */}
       <BlogContent content={post.content} />
+      
       {/* Call to Action */}
       <Section
         title="Read other blog posts"
         description="Let's discuss how we can help you achieve your goals with our services."
       >
-        <BlogList posts={posts} />
+        <BlogList posts={Array.isArray(relatedPosts) ? relatedPosts : []} />
       </Section>
     </>
   );
